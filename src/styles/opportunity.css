@@ -792,61 +792,81 @@ footer a:hover {
         font-size: 16px;
     }
 
-    .op-btn {
+    .op-navbar nav {
+        display: none;
+    }
+
+    .op-nav-inner > div:last-child {
+        display: none !important;
+    }
+
+    .op-mobile-menu {
+        display: block;
+        position: relative;
+        margin: 0 0 12px auto;
+        max-width: 100%;
+    }
+
+    .op-mobile-menu summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
         min-height: 44px;
-        padding: 9px 13px;
-        font-size: 13px;
-        white-space: nowrap;
+        padding: 8px 14px;
+        border: 1px solid var(--op-border);
+        border-radius: 10px;
+        color: var(--op-text);
+        background: var(--op-surface);
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .op-mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .op-mobile-menu-icon {
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .op-mobile-menu-panel {
+        display: grid;
+        gap: 4px;
+        margin-top: 8px;
+        padding: 10px;
+        border: 1px solid var(--op-border);
+        border-radius: 12px;
+        background: var(--op-surface);
+    }
+
+    .op-mobile-menu-panel a {
+        display: block;
+        padding: 12px;
+        border-radius: 8px;
+        color: var(--op-text) !important;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .op-mobile-menu-panel a:hover,
+    .op-mobile-menu-panel a:focus-visible {
+        background: var(--op-surface-2);
+    }
+
+    .op-mobile-menu summary:focus-visible {
+        outline: 3px solid var(--op-primary-light);
+        outline-offset: 3px;
     }
 }
 
-@media (max-width: 640px) {
-    .op-nav-inner {
-        gap: 8px;
-    }
-
-    .op-navbar nav ul {
-        gap: 0 !important;
-    }
-
-    .op-navbar nav a {
-        padding: 8px 6px !important;
-        font-size: 12px !important;
-        white-space: nowrap;
-    }
-
-    .op-navbar nav li:nth-child(n + 3) {
+@media (min-width: 821px) {
+    .op-mobile-menu {
         display: none;
-    }
-
-    .op-navbar .op-nav-inner > div:last-child > a[href="/ai"] {
-        display: none;
-    }
-
-    #header-logged-out a[href="/signup"] {
-        display: none;
-    }
-
-    #header-logged-in #header-sign-out {
-        display: none;
-    }
-
-    .op-brand {
-        gap: 7px;
-        font-size: 15px;
-    }
-
-    .op-brand-mark {
-        width: 34px;
-        height: 34px;
-    }
-
-    .op-btn {
-        padding: 8px 10px;
-        font-size: 12px;
     }
 }
-
 
 /* ---------------------------------------------------------
    MOBILE CARDS
