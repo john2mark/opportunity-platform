@@ -2,391 +2,305 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Oppvia — Discover Opportunities">
-
-    <!-- HERO -->
-    <section class="relative overflow-hidden py-20 sm:py-28">
-
-        <div
-            class="absolute inset-0 -z-10"
-            style="
-                background:
-                radial-gradient(circle at 50% 20%, rgba(124,58,237,0.20), transparent 35%),
-                radial-gradient(circle at 10% 80%, rgba(59,130,246,0.12), transparent 30%);
-            "
-        ></div>
-
-        <div class="max-w-4xl mx-auto text-center">
-
-            <div class="mb-6">
-                <span
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full
-                    bg-purple-500/10 border border-purple-400/20
-                    text-purple-200 text-sm font-semibold"
-                >
-                    ✨ Opportunities built around you
-                </span>
+<Layout title="Discover Opportunities">
+    <section class="op-home-hero">
+        <div class="op-container op-home-hero-grid">
+            <div class="op-home-copy">
+                <h1 class="op-home-title">
+                    Find the opportunity that
+                    <span class="op-home-emphasis">moves you forward.</span>
+                </h1>
+                <p class="op-home-intro">
+                    Scholarships, fellowships, research roles, internships and grants —
+                    gathered in one place so you can spend less time searching and more
+                    time preparing your next step.
+                </p>
+                <div class="op-home-actions">
+                    <a href="/opportunities" class="op-btn op-btn-primary op-home-primary">
+                        Browse opportunities
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="/signup" class="op-btn op-btn-secondary op-home-secondary">
+                        Create an account
+                    </a>
+                </div>
+                <p class="op-home-note">Explore published opportunities from institutions and organisations.</p>
             </div>
 
-            <h1
-                class="text-5xl sm:text-6xl lg:text-7xl font-extrabold
-                tracking-tight leading-tight mb-7"
-            >
-                Find opportunities.<br />
-
-                <span
-                    style="
-                        background: linear-gradient(
-                            90deg,
-                            #a78bfa,
-                            #60a5fa
-                        );
-                        -webkit-background-clip: text;
-                        background-clip: text;
-                        color: transparent;
-                    "
-                >
-                    Build your future.
-                </span>
-            </h1>
-
-            <p
-                class="max-w-2xl mx-auto text-lg sm:text-xl
-                text-slate-300 leading-relaxed mb-10"
-            >
-                Discover scholarships, fellowships, research positions,
-                grants, internships, postdoctoral opportunities, and more —
-                all in one place.
-            </p>
-
-            <div
-                class="flex flex-col sm:flex-row
-                items-center justify-center gap-4"
-            >
-
-                <a
-                    href="/opportunities"
-                    class="op-btn op-btn-primary"
-                    style="
-                        text-decoration:none;
-                        padding:14px 24px;
-                        font-size:16px;
-                    "
-                >
-                    Explore Opportunities →
-                </a>
-
-                <a
-                    href="/signup"
-                    class="op-btn op-btn-secondary"
-                    style="
-                        text-decoration:none;
-                        padding:14px 24px;
-                        font-size:16px;
-                    "
-                >
-                    Create your free account
-                </a>
-
-            </div>
-
+            <aside class="op-home-index" aria-label="Opportunity categories">
+                <p class="op-home-index-title">A place to look for</p>
+                <ul>
+                    <li><span>Scholarships</span><span aria-hidden="true">↗</span></li>
+                    <li><span>Fellowships</span><span aria-hidden="true">↗</span></li>
+                    <li><span>Research positions</span><span aria-hidden="true">↗</span></li>
+                    <li><span>Internships</span><span aria-hidden="true">↗</span></li>
+                    <li><span>Grants and funding</span><span aria-hidden="true">↗</span></li>
+                </ul>
+                <p class="op-home-index-foot">New possibilities begin with a clearer search.</p>
+            </aside>
         </div>
     </section>
 
-
-    <!-- SEARCH PREVIEW -->
-    <section class="pb-20">
-
-        <div
-            class="max-w-5xl mx-auto rounded-3xl
-            border border-white/10
-            bg-white/[0.04]
-            backdrop-blur-xl
-            p-6 sm:p-8"
-        >
-
-            <div class="mb-6">
-
-                <h2 class="text-2xl font-bold mb-2">
-                    What are you looking for?
-                </h2>
-
-                <p class="text-slate-400">
-                    Search across opportunities from institutions around
-                    the world.
-                </p>
-
-            </div>
-
-            <div
-                class="grid grid-cols-1 md:grid-cols-[1fr_180px_180px_auto]
-                gap-3"
-            >
-
-                <input
-                    type="text"
-                    placeholder="Search scholarships, fellowships..."
-                    class="w-full rounded-xl
-                    bg-slate-900/80
-                    border border-white/10
-                    px-4 py-3
-                    text-white
-                    placeholder:text-slate-500
-                    focus:outline-none
-                    focus:ring-2
-                    focus:ring-purple-500/50"
-                />
-
-                <select
-                    class="rounded-xl
-                    bg-slate-900
-                    border border-white/10
-                    px-4 py-3
-                    text-white"
-                >
-                    <option value="">Discipline</option>
-                    <option>Law</option>
-                    <option>Science</option>
-                    <option>Technology</option>
-                    <option>Engineering</option>
-                    <option>Medicine</option>
-                    <option>Business</option>
-                    <option>Humanities</option>
-                </select>
-
-                <select
-                    class="rounded-xl
-                    bg-slate-900
-                    border border-white/10
-                    px-4 py-3
-                    text-white"
-                >
-                    <option value="">Funding</option>
-                    <option>Fully Funded</option>
-                    <option>Partially Funded</option>
-                    <option>Tuition Only</option>
-                    <option>Stipend</option>
-                </select>
-
-                <a
-                    href="/opportunities"
-                    class="op-btn op-btn-primary
-                    flex items-center justify-center"
-                    style="text-decoration:none;"
-                >
-                    Search
-                </a>
-
-            </div>
-
+    <section class="op-container op-home-discovery">
+        <div class="op-home-section-heading">
+            <h2>Make your search more deliberate.</h2>
+            <p>Start broad, narrow the field, and keep the opportunities worth pursuing within reach.</p>
         </div>
 
+        <div class="op-home-steps">
+            <article class="op-home-step op-home-step-featured">
+                <span class="op-home-step-mark" aria-hidden="true">⌕</span>
+                <h3>Discover what is available</h3>
+                <p>Browse opportunities across disciplines, academic levels, countries and funding types.</p>
+                <a href="/opportunities">Explore the directory <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="op-home-step">
+                <span class="op-home-step-mark" aria-hidden="true">＋</span>
+                <h3>Keep a shortlist</h3>
+                <p>Save relevant opportunities so you can return to them when you are ready.</p>
+                <a href="/signup">Create your shortlist <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="op-home-step">
+                <span class="op-home-step-mark" aria-hidden="true">✓</span>
+                <h3>Follow your applications</h3>
+                <p>Use your personal workspace to keep track of the opportunities you decide to pursue.</p>
+                <a href="/signup">Set up your workspace <span aria-hidden="true">→</span></a>
+            </article>
+        </div>
     </section>
 
-
-    <!-- FEATURES -->
-    <section class="pb-24">
-
-        <div class="text-center mb-12">
-
-            <p
-                class="text-sm font-semibold uppercase
-                tracking-widest text-purple-300 mb-3"
-            >
-                One platform
-            </p>
-
-            <h2 class="text-3xl sm:text-4xl font-bold">
-                Everything you need to pursue your next opportunity
-            </h2>
-
-        </div>
-
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <!-- DISCOVER -->
-            <div
-                class="group rounded-2xl
-                bg-white/[0.04]
-                border border-white/10
-                p-7
-                transition
-                hover:border-purple-400/30
-                hover:bg-white/[0.06]"
-            >
-
-                <div
-                    class="w-12 h-12 rounded-xl
-                    bg-purple-500/10
-                    border border-purple-400/20
-                    flex items-center justify-center
-                    text-2xl mb-5"
-                >
-                    🔎
-                </div>
-
-                <h3 class="text-xl font-bold mb-3">
-                    Discover
-                </h3>
-
-                <p class="text-slate-400 leading-relaxed">
-                    Find opportunities across countries, institutions,
-                    disciplines, academic levels, and funding types.
-                </p>
-
+    <section class="op-home-bottom">
+        <div class="op-container op-home-bottom-inner">
+            <div>
+                <h2>Start with what you are looking for.</h2>
+                <p>Search the directory and use the filters to narrow your options.</p>
             </div>
-
-
-            <!-- SAVE -->
-            <div
-                class="group rounded-2xl
-                bg-white/[0.04]
-                border border-white/10
-                p-7
-                transition
-                hover:border-purple-400/30
-                hover:bg-white/[0.06]"
-            >
-
-                <div
-                    class="w-12 h-12 rounded-xl
-                    bg-blue-500/10
-                    border border-blue-400/20
-                    flex items-center justify-center
-                    text-2xl mb-5"
-                >
-                    ⭐
-                </div>
-
-                <h3 class="text-xl font-bold mb-3">
-                    Save
-                </h3>
-
-                <p class="text-slate-400 leading-relaxed">
-                    Save opportunities you care about and build your
-                    personal shortlist without losing track.
-                </p>
-
-            </div>
-
-
-            <!-- TRACK -->
-            <div
-                class="group rounded-2xl
-                bg-white/[0.04]
-                border border-white/10
-                p-7
-                transition
-                hover:border-purple-400/30
-                hover:bg-white/[0.06]"
-            >
-
-                <div
-                    class="w-12 h-12 rounded-xl
-                    bg-cyan-500/10
-                    border border-cyan-400/20
-                    flex items-center justify-center
-                    text-2xl mb-5"
-                >
-                    📋
-                </div>
-
-                <h3 class="text-xl font-bold mb-3">
-                    Track
-                </h3>
-
-                <p class="text-slate-400 leading-relaxed">
-                    Track applications, deadlines, documents, and
-                    outcomes from your personal workspace.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- AI PREVIEW -->
-    <section class="pb-24">
-
-        <div
-            class="relative overflow-hidden
-            rounded-3xl
-            border border-purple-400/20
-            bg-gradient-to-br
-            from-purple-500/10
-            via-white/[0.03]
-            to-blue-500/10
-            p-8 sm:p-12"
-        >
-
-            <div class="max-w-3xl">
-
-                <div
-                    class="inline-flex items-center gap-2
-                    text-purple-300
-                    text-sm font-semibold mb-4"
-                >
-                    ✨ Oppvia AI
-                </div>
-
-                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
-                    Let AI help you find the right opportunities.
-                </h2>
-
-                <p
-                    class="text-slate-400
-                    text-lg leading-relaxed mb-7"
-                >
-                    Tell Oppvia what you're studying, where you want to go,
-                    and what you're looking for. Our AI assistant will help
-                    you discover and understand opportunities that fit your
-                    goals.
-                </p>
-
-                <a
-                    href="/ai"
-                    class="op-btn op-btn-secondary"
-                    style="text-decoration:none;"
-                >
-                    Explore Oppvia AI →
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FINAL CTA -->
-    <section class="pb-24">
-
-        <div class="text-center">
-
-            <h2 class="text-3xl sm:text-4xl font-bold mb-4">
-                Your next opportunity could be here.
-            </h2>
-
-            <p class="text-slate-400 mb-7">
-                Start exploring opportunities from around the world.
-            </p>
-
-            <a
-                href="/opportunities"
-                class="op-btn op-btn-primary"
-                style="
-                    text-decoration:none;
-                    padding:13px 22px;
-                "
-            >
-                Explore Opportunities →
+            <a href="/opportunities" class="op-btn op-btn-primary op-home-primary">
+                View all opportunities <span aria-hidden="true">↗</span>
             </a>
-
         </div>
-
     </section>
-
 </Layout>
+
+<style>
+    .op-home-hero {
+        background: var(--op-bg);
+        padding: clamp(4rem, 9vw, 8rem) 0 clamp(3rem, 7vw, 6rem);
+    }
+
+    .op-home-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+        align-items: center;
+        gap: clamp(2.5rem, 7vw, 7rem);
+    }
+
+    .op-home-copy { max-width: 760px; }
+
+    .op-home-title {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(3rem, 7vw, 6.25rem);
+        line-height: 0.99;
+        letter-spacing: -0.055em;
+        font-weight: 600;
+    }
+
+    .op-home-emphasis {
+        display: inline;
+        color: var(--op-primary-light);
+        text-decoration: underline;
+        text-decoration-color: var(--op-primary);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 0.13em;
+        text-decoration-skip-ink: none;
+    }
+
+    .op-home-intro {
+        max-width: 620px;
+        margin: 2rem 0 0;
+        color: var(--op-text-soft);
+        font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+        line-height: 1.65;
+    }
+
+    .op-home-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 2rem;
+    }
+
+    .op-home-primary, .op-home-secondary {
+        min-height: 48px;
+        padding: 13px 18px;
+        font-size: 15px;
+    }
+
+    .op-home-note {
+        margin-top: 1.25rem;
+        color: var(--op-text-muted);
+        font-size: 0.875rem;
+    }
+
+    .op-home-index {
+        padding: 1.5rem 0 1.25rem 1.75rem;
+        border-left: 1px solid var(--op-border);
+    }
+
+    .op-home-index-title {
+        margin: 0 0 1rem;
+        color: var(--op-text-muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .op-home-index ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .op-home-index li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 0;
+        color: var(--op-text);
+        border-bottom: 1px solid var(--op-border);
+        font-size: 1rem;
+    }
+
+    .op-home-index li span:last-child {
+        color: var(--op-primary-light);
+    }
+
+    .op-home-index-foot {
+        margin: 1.25rem 0 0;
+        color: var(--op-text-muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .op-home-discovery {
+        padding-top: clamp(3.5rem, 7vw, 6rem);
+        padding-bottom: clamp(4rem, 8vw, 7rem);
+    }
+
+    .op-home-section-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.7fr);
+        gap: 2rem;
+        align-items: end;
+        margin-bottom: 2rem;
+    }
+
+    .op-home-section-heading h2,
+    .op-home-bottom h2 {
+        margin: 0;
+        max-width: 620px;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    .op-home-section-heading p,
+    .op-home-bottom p {
+        margin: 0;
+        max-width: 470px;
+        color: var(--op-text-muted);
+        line-height: 1.65;
+    }
+
+    .op-home-steps {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .op-home-step {
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        background: var(--op-surface);
+        border: 1px solid var(--op-border);
+        border-radius: var(--op-radius-lg);
+    }
+
+    .op-home-step-featured {
+        background: var(--op-surface-2);
+    }
+
+    .op-home-step-mark {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--op-border-strong);
+        border-radius: var(--op-radius-sm);
+        color: var(--op-primary-light);
+        font-size: 1.5rem;
+    }
+
+    .op-home-step h3 {
+        margin: 0 0 0.75rem;
+        font-family: var(--op-font-body);
+        font-size: 1.2rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+    }
+
+    .op-home-step p {
+        margin: 0 0 1.5rem;
+        color: var(--op-text-muted);
+        line-height: 1.6;
+    }
+
+    .op-home-step a {
+        margin-top: auto;
+        color: var(--op-primary-light);
+        font-size: 0.925rem;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .op-home-step a:hover { color: var(--op-text); }
+
+    .op-home-bottom {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+        background: var(--op-surface);
+    }
+
+    .op-home-bottom-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .op-home-bottom p { margin-top: 0.75rem; }
+
+    @media (max-width: 800px) {
+        .op-home-hero-grid { grid-template-columns: 1fr; }
+        .op-home-index {
+            max-width: 560px;
+            padding-left: 1.25rem;
+        }
+        .op-home-section-heading { grid-template-columns: 1fr; gap: 0.75rem; }
+        .op-home-steps { grid-template-columns: 1fr 1fr; }
+        .op-home-step-featured { grid-column: 1 / -1; min-height: 220px; }
+    }
+
+    @media (max-width: 560px) {
+        .op-home-actions { align-items: stretch; flex-direction: column; }
+        .op-home-actions a { width: 100%; }
+        .op-home-steps { grid-template-columns: 1fr; }
+        .op-home-step-featured { grid-column: auto; }
+        .op-home-step { min-height: 220px; }
+        .op-home-bottom-inner { align-items: flex-start; flex-direction: column; }
+    }
+</style>
