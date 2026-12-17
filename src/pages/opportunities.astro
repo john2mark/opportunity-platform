@@ -1906,6 +1906,31 @@ const countries = [
 
 
         /* =====================================================
+           INITIALIZE FILTERS FROM URL
+        ===================================================== */
+
+        const initialParams = new URLSearchParams(window.location.search);
+        const initialType = initialParams.get('type');
+
+        const validTypes = [
+            'Scholarship',
+            'Fellowship',
+            'Research Position',
+            'Postdoctoral',
+            'Internship',
+            'Grant',
+            'Job'
+        ];
+
+        if (
+            initialType &&
+            validTypes.includes(initialType) &&
+            typeFilter
+        ) {
+            (typeFilter as HTMLSelectElement).value = initialType;
+        }
+
+        /* =====================================================
            INITIALIZE
         ===================================================== */
 
