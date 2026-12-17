@@ -682,33 +682,27 @@ const countries = [
         </div>
 
 
-        <!-- EMPTY STATE -->
-        <div
-            id="empty-state"
-            class="hidden
-            text-center
-            py-20"
-        >
+        <!-- EMPTY STATE: only render when the database query succeeded -->
+        {
+            !error && (
+                <div
+                    id="empty-state"
+                    class="hidden text-center py-20"
+                >
+                    <div class="text-5xl mb-5" aria-hidden="true">
+                        🔎
+                    </div>
 
-            <div class="text-5xl mb-5">
-                🔎
-            </div>
+                    <h2 class="text-2xl font-bold mb-3">
+                        No opportunities found
+                    </h2>
 
-            <h2
-                class="text-2xl
-                font-bold mb-3"
-            >
-                No opportunities found
-            </h2>
-
-            <p
-                class="text-slate-500
-                max-w-md mx-auto"
-            >
-                Try changing your search or clearing some filters.
-            </p>
-
-        </div>
+                    <p class="text-slate-500 max-w-md mx-auto">
+                        Try changing your search or clearing some filters.
+                    </p>
+                </div>
+            )
+        }
 
     </section>
 
