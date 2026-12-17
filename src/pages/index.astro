@@ -20,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
                         Browse opportunities
                         <span aria-hidden="true">↗</span>
                     </a>
-                    <a href="/signup" class="op-btn op-btn-secondary op-home-secondary">
+                    <a id="home-account-cta" href="/signup" class="op-btn op-btn-secondary op-home-secondary">
                         Create an account
                     </a>
                 </div>
@@ -58,13 +58,13 @@ import Layout from '../layouts/Layout.astro';
                 <span class="op-home-step-mark" aria-hidden="true">＋</span>
                 <h3>Keep a shortlist</h3>
                 <p>Save relevant opportunities so you can return to them when you are ready.</p>
-                <a href="/signup">Create your shortlist <span aria-hidden="true">→</span></a>
+                <a id="home-saved-cta" href="/signup">Create your shortlist <span aria-hidden="true">→</span></a>
             </article>
             <article class="op-home-step">
                 <span class="op-home-step-mark" aria-hidden="true">✓</span>
                 <h3>Follow your applications</h3>
                 <p>Use your personal workspace to keep track of the opportunities you decide to pursue.</p>
-                <a href="/signup">Set up your workspace <span aria-hidden="true">→</span></a>
+                <a id="home-applications-cta" href="/signup">Set up your workspace <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </section>
@@ -81,6 +81,40 @@ import Layout from '../layouts/Layout.astro';
         </div>
     </section>
 </Layout>
+
+<script>
+    import { supabase } from '../lib/supabase';
+
+    const accountCta = document.getElementById('home-account-cta') as HTMLAnchorElement | null;
+    const savedCta = document.getElementById('home-saved-cta') as HTMLAnchorElement | null;
+    const applicationsCta = document.getElementById('home-applications-cta') as HTMLAnchorElement | null;
+
+    const updateHomeActions = (user: any) => {
+        if (accountCta) {
+            accountCta.href = user ? '/dashboard' : '/signup';
+            accountCta.textContent = user ? 'Go to your dashboard' : 'Create an account';
+        }
+        if (savedCta) {
+            savedCta.href = user ? '/saved' : '/signup';
+            savedCta.innerHTML = user
+                ? 'View saved opportunities <span aria-hidden="true">→</span>'
+                : 'Create your shortlist <span aria-hidden="true">→</span>';
+        }
+        if (applicationsCta) {
+            applicationsCta.href = user ? '/applications' : '/signup';
+            applicationsCta.innerHTML = user
+                ? 'View your applications <span aria-hidden="true">→</span>'
+                : 'Set up your workspace <span aria-hidden="true">→</span>';
+        }
+    };
+
+    const { data: { session } } = await supabase.auth.getSession();
+    updateHomeActions(session?.user ?? null);
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+        updateHomeActions(session?.user ?? null);
+    });
+</script>
 
 <style>
     .op-home-hero {
