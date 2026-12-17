@@ -832,7 +832,11 @@ footer a:hover {
         line-height: 1;
     }
 
-    .op-mobile-menu-panel {
+    .op-mobile-menu:not([open]) .op-mobile-menu-panel {
+        display: none;
+    }
+
+    .op-mobile-menu[open] .op-mobile-menu-panel {
         display: grid;
         gap: 4px;
         margin-top: 8px;
