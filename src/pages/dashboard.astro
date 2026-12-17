@@ -2,115 +2,51 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Dashboard — Opportunity Platform">
+<Layout title="Dashboard — Oppvia">
     <section class="py-16">
-
         <div class="mb-10">
-            <p class="text-white/60 text-sm mb-2" id="welcome-message">
-                Welcome back
-            </p>
-
-            <h1 class="text-4xl sm:text-5xl font-extrabold">
-                Your Dashboard
-            </h1>
-
-            <p class="text-white/70 mt-4 max-w-2xl">
-                Discover, save, and track opportunities that match your goals.
-            </p>
+            <p class="text-white/60 text-sm mb-2" id="welcome-message">Welcome back</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold">Your Dashboard</h1>
+            <p class="text-white/70 mt-4 max-w-2xl">Discover, save, and track opportunities that match your goals.</p>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
             <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                <div class="text-3xl mb-4">🔎</div>
-
-                <h2 class="text-xl font-bold mb-2">
-                    Discover
-                </h2>
-
-                <p class="text-white/70 mb-6">
-                    Browse scholarships, fellowships, research positions,
-                    grants, and other opportunities.
-                </p>
-
-                <a
-                    href="/opportunities"
-                    class="btn btn-primary"
-                >
-                    Explore
-                </a>
+                <div class="text-3xl mb-4" aria-hidden="true">🔎</div>
+                <h2 class="text-xl font-bold mb-2">Discover</h2>
+                <p class="text-white/70 mb-6">Browse scholarships, fellowships, research positions, grants, and other opportunities.</p>
+                <a href="/opportunities" class="btn btn-primary">Explore</a>
             </div>
-
             <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                <div class="text-3xl mb-4">⭐</div>
-
-                <h2 class="text-xl font-bold mb-2">
-                    Saved
-                </h2>
-
-                <p class="text-white/70 mb-6">
-                    Keep track of opportunities you want to apply for.
-                </p>
-
-                <button class="btn btn-outline text-white">
-                    View Saved
-                </button>
+                <div class="text-3xl mb-4" aria-hidden="true">⭐</div>
+                <h2 class="text-xl font-bold mb-2">Saved</h2>
+                <p class="text-white/70 mb-6">Keep track of opportunities you want to apply for.</p>
+                <a href="/saved" class="btn btn-outline text-white">View Saved</a>
             </div>
-
             <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                <div class="text-3xl mb-4">📋</div>
-
-                <h2 class="text-xl font-bold mb-2">
-                    Applications
-                </h2>
-
-                <p class="text-white/70 mb-6">
-                    Track your applications, deadlines, and progress.
-                </p>
-
-                <button class="btn btn-outline text-white">
-                    View Applications
-                </button>
+                <div class="text-3xl mb-4" aria-hidden="true">📋</div>
+                <h2 class="text-xl font-bold mb-2">Applications</h2>
+                <p class="text-white/70 mb-6">Track your applications, deadlines, and progress.</p>
+                <a href="/applications" class="btn btn-outline text-white">View Applications</a>
             </div>
-
         </div>
-
         <div class="mt-10">
-            <button
-                id="sign-out"
-                class="btn btn-outline text-white"
-            >
-                Sign out
-            </button>
+            <button id="sign-out" type="button" class="btn btn-outline text-white">Sign out</button>
         </div>
-
     </section>
-
     <script>
         import { supabase } from '../lib/supabase';
-
-        const welcomeMessage =
-            document.getElementById('welcome-message');
-
-        const signOutButton =
-            document.getElementById('sign-out');
-
-        const { data: { user } } =
-            await supabase.auth.getUser();
-
+        const welcomeMessage = document.getElementById('welcome-message');
+        const signOutButton = document.getElementById('sign-out') as HTMLButtonElement | null;
+        const { data: { user } } = await supabase.auth.getUser();
         if (user && welcomeMessage) {
-            const name =
-                user.user_metadata?.full_name ||
-                user.email ||
-                'there';
-
-            welcomeMessage.textContent =
-                `Welcome back, ${name}`;
+            const name = user.user_metadata?.full_name || user.email || 'there';
+            welcomeMessage.textContent = `Welcome back, ${name}`;
         }
-
         signOutButton?.addEventListener('click', async () => {
-            await supabase.auth.signOut();
-            window.location.href = '/login';
+            if (signOutButton) { signOutButton.disabled = true; signOutButton.textContent = 'Signing out…'; }
+            const { error } = await supabase.auth.signOut();
+            if (!error) window.location.assign('/login');
+            else if (signOutButton) { signOutButton.disabled = false; signOutButton.textContent = 'Sign out'; }
         });
     </script>
 </Layout>
