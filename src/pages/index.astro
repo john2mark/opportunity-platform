@@ -30,11 +30,11 @@ import Layout from '../layouts/Layout.astro';
             <aside class="op-home-index" aria-label="Opportunity categories">
                 <p class="op-home-index-title">A place to look for</p>
                 <ul>
-                    <li><span>Scholarships</span><span aria-hidden="true">↗</span></li>
-                    <li><span>Fellowships</span><span aria-hidden="true">↗</span></li>
-                    <li><span>Research positions</span><span aria-hidden="true">↗</span></li>
-                    <li><span>Internships</span><span aria-hidden="true">↗</span></li>
-                    <li><span>Grants and funding</span><span aria-hidden="true">↗</span></li>
+                    <li><a href="/opportunities?type=Scholarship"><span>Scholarships</span><span aria-hidden="true">↗</span></a></li>
+                    <li><a href="/opportunities?type=Fellowship"><span>Fellowships</span><span aria-hidden="true">↗</span></a></li>
+                    <li><a href="/opportunities?type=Research%20Position"><span>Research positions</span><span aria-hidden="true">↗</span></a></li>
+                    <li><a href="/opportunities?type=Internship"><span>Internships</span><span aria-hidden="true">↗</span></a></li>
+                    <li><a href="/opportunities?type=Grant"><span>Grants and funding</span><span aria-hidden="true">↗</span></a></li>
                 </ul>
                 <p class="op-home-index-foot">New possibilities begin with a clearer search.</p>
             </aside>
@@ -162,18 +162,34 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .op-home-index li {
+        border-bottom: 1px solid var(--op-border);
+        font-size: 1rem;
+    }
+
+    .op-home-index li a {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
         padding: 0.85rem 0;
         color: var(--op-text);
-        border-bottom: 1px solid var(--op-border);
-        font-size: 1rem;
+        text-decoration: none;
+        transition: color 0.2s ease, background 0.2s ease;
     }
 
-    .op-home-index li span:last-child {
+    .op-home-index li a span:last-child {
         color: var(--op-primary-light);
+    }
+
+    .op-home-index li a:hover,
+    .op-home-index li a:focus-visible {
+        color: var(--op-primary-light);
+    }
+
+    .op-home-index li a:focus-visible {
+        outline: 2px solid var(--op-primary-light);
+        outline-offset: 4px;
+        border-radius: 4px;
     }
 
     .op-home-index-foot {
