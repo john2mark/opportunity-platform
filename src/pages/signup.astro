@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Create account">
+    <section class="op-auth-wrap">
+        <div class="op-auth-card">
+            <p class="op-auth-kicker">JOIN OPPVIA</p>
+            <h1>Create your account</h1>
+            <p class="op-auth-intro">Create an account to save opportunities and organise your applications.</p>
+            <form id="signup-form" class="op-auth-form">
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                <label for="password">Password</label>
+                <div class="op-auth-password-field">
+                    <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+                    <button type="button" id="toggle-password" class="op-auth-toggle" aria-label="Show password">Show</button>
+                </div>
+                <label for="confirm-password">Confirm password</label>
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required />
+                <button id="signup-submit" type="submit" class="op-btn op-btn-primary op-auth-submit">Create account</button>
+                <p id="signup-status" class="op-auth-status" role="status" aria-live="polite"></p>
+            </form>
+            <p class="op-auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+        </div>
+    </section>
+    <script>
+        import { supabase } from '../lib/supabase';
+        const form = document.getElementById('signup-form') as HTMLFormElement | null;
+        const nameInput = document.getElementById('full-name') as HTMLInputElement | null;
+        const emailInput = document.getElementById('email') as HTMLInputElement | null;
+        const passwordInput = document.getElementById('password') as HTMLInputElement | null;
+        const confirmInput = document.getElementById('confirm-password') as HTMLInputElement | null;
+        const submit = document.getElementById('signup-submit') as HTMLButtonElement | null;
+        const status = document.getElementById('signup-status');
+        const toggle = document.getElementById('toggle-password') as HTMLButtonElement | null;
+        toggle?.addEventListener('click', () => {
+            if (!passwordInput) return;
+            const show = passwordInput.type === 'password';
+            passwordInput.type = show ? 'text' : 'password';
+            toggle.textContent = show ? 'Hide' : 'Show';
+            toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+        form?.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!nameInput || !emailInput || !passwordInput || !confirmInput || !submit || !status) return;
+            status.textContent = '';
+            if (passwordInput.value.length < 8) { status.textContent = 'Use a password with at least 8 characters.'; return; }
+            if (passwordInput.value !== confirmInput.value) { status.textContent = 'The passwords do not match.'; return; }
+            submit.disabled = true;
+            submit.textContent = 'Creating account…';
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value,
+                    options: {
+                        data: { full_name: nameInput.value.trim() },
+                        emailRedirectTo: `${window.location.origin}/dashboard`
+                    }
+                });
+                if (error) throw error;
+                if (data.session) window.location.assign('/dashboard');
+                else status.textContent = 'Account created. Check your email for a confirmation link before signing in.';
+            } catch (error) {
+                status.textContent = error instanceof Error ? error.message : 'Unable to create your account. Please try again.';
+            } finally {
+                submit.disabled = false;
+                submit.textContent = 'Create account';
+            }
+        });
+    </script>
+</Layout>
+<style>
+    .op-auth-wrap { display:flex; justify-content:center; padding:clamp(3rem,8vw,6rem) 1.25rem; }
+    .op-auth-card { width:min(100%,460px); padding:clamp(1.5rem,4vw,2.5rem); background:var(--op-surface); border:1px solid var(--op-border); border-radius:var(--op-radius-lg); }
+    .op-auth-kicker { margin:0 0 .8rem; color:var(--op-primary-light); font-size:.75rem; font-weight:700; letter-spacing:.12em; }
+    .op-auth-card h1 { margin:0; font-size:clamp(2rem,5vw,2.7rem); letter-spacing:-.04em; }
+    .op-auth-intro { margin:.75rem 0 1.75rem; color:var(--op-text-muted); line-height:1.6; }
+    .op-auth-form { display:grid; gap:.6rem; }
+    .op-auth-form label { color:var(--op-text); font-size:.9rem; font-weight:650; }
+    .op-auth-form input { width:100%; min-height:48px; padding:.75rem .85rem; color:var(--op-text); background:var(--op-bg); border:1px solid var(--op-border-strong); border-radius:var(--op-radius-sm); }
+    .op-auth-form input:focus { outline:2px solid var(--op-primary-light); outline-offset:2px; }
+    .op-auth-password-field { position:relative; }
+    .op-auth-password-field input { padding-right:4.5rem; }
+    .op-auth-toggle { position:absolute; top:50%; right:.8rem; transform:translateY(-50%); padding:.35rem; color:var(--op-primary-light); background:transparent; border:0; cursor:pointer; }
+    .op-auth-submit { width:100%; min-height:48px; justify-content:center; margin-top:.75rem; cursor:pointer; }
+    .op-auth-submit:disabled { opacity:.65; cursor:wait; }
+    .op-auth-status { min-height:1.25rem; margin:.2rem 0 0; color:var(--op-text-muted); font-size:.875rem; line-height:1.5; overflow-wrap:anywhere; }
+    .op-auth-switch { margin:1.5rem 0 0; color:var(--op-text-muted); text-align:center; font-size:.9rem; }
+    .op-auth-switch a { color:var(--op-primary-light); font-weight:650; text-decoration:none; }
+</style>
