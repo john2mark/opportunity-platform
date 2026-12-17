@@ -140,8 +140,12 @@ const navItems = [
                     <a href={item.href}>{item.linkText}</a>
                 ))}
                 <a href="/ai">AI Assistant</a>
-                <a href="/login">Sign in</a>
-                <a href="/signup">Create account</a>
+                <a id="mobile-sign-in" href="/login">Sign in</a>
+                <a id="mobile-create-account" href="/signup">Create account</a>
+                <a id="mobile-dashboard" href="/dashboard" style="display:none;">Dashboard</a>
+                <a id="mobile-saved" href="/saved" style="display:none;">Saved opportunities</a>
+                <a id="mobile-applications" href="/applications" style="display:none;">My applications</a>
+                <button id="mobile-sign-out" type="button" style="display:none;">Sign out</button>
             </nav>
         </details>
     </div>
@@ -161,6 +165,12 @@ const navItems = [
 
     const signOutButton =
         document.getElementById('header-sign-out');
+    const mobileSignIn = document.getElementById('mobile-sign-in');
+    const mobileCreateAccount = document.getElementById('mobile-create-account');
+    const mobileDashboard = document.getElementById('mobile-dashboard');
+    const mobileSaved = document.getElementById('mobile-saved');
+    const mobileApplications = document.getElementById('mobile-applications');
+    const mobileSignOut = document.getElementById('mobile-sign-out');
 
     const updateHeader = (user: any) => {
         if (user) {
@@ -180,6 +190,12 @@ const navItems = [
             if (loggedIn) {
                 loggedIn.style.display = 'flex';
             }
+            if (mobileSignIn) mobileSignIn.style.display = 'none';
+            if (mobileCreateAccount) mobileCreateAccount.style.display = 'none';
+            if (mobileDashboard) mobileDashboard.style.display = 'block';
+            if (mobileSaved) mobileSaved.style.display = 'block';
+            if (mobileApplications) mobileApplications.style.display = 'block';
+            if (mobileSignOut) mobileSignOut.style.display = 'block';
         } else {
             if (loggedOut) {
                 loggedOut.style.display = 'flex';
@@ -188,6 +204,12 @@ const navItems = [
             if (loggedIn) {
                 loggedIn.style.display = 'none';
             }
+            if (mobileSignIn) mobileSignIn.style.display = 'block';
+            if (mobileCreateAccount) mobileCreateAccount.style.display = 'block';
+            if (mobileDashboard) mobileDashboard.style.display = 'none';
+            if (mobileSaved) mobileSaved.style.display = 'none';
+            if (mobileApplications) mobileApplications.style.display = 'none';
+            if (mobileSignOut) mobileSignOut.style.display = 'none';
         }
     };
 
@@ -204,18 +226,21 @@ const navItems = [
     });
 
     // Sign out.
-    signOutButton?.addEventListener('click', async () => {
-        signOutButton.textContent = 'Signing out...';
-        signOutButton.disabled = true;
+    const handleSignOut = async (button: HTMLButtonElement) => {
+        button.textContent = 'Signing out...';
+        button.disabled = true;
 
         const { error } = await supabase.auth.signOut();
 
         if (!error) {
-            window.location.href = '/login';
+            window.location.href = '/';
         } else {
-            signOutButton.textContent = 'Sign out';
-            signOutButton.disabled = false;
+            button.textContent = 'Sign out';
+            button.disabled = false;
             console.error('Sign out failed:', error);
         }
-    });
+    };
+
+    signOutButton?.addEventListener('click', () => handleSignOut(signOutButton));
+    mobileSignOut?.addEventListener('click', () => handleSignOut(mobileSignOut));
 </script>
