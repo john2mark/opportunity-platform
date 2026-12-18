@@ -144,10 +144,13 @@ import Layout from '../layouts/Layout.astro';
                 return;
             }
 
-            const fullName = session.user.user_metadata?.full_name || session.user.user_metadata?.name || '';
-            const firstName = fullName.trim().split(/\s+/)[0] || session.user.email?.split('@')[0] || 'there';
+            const displayName =
+                session.user.user_metadata?.full_name ||
+                session.user.user_metadata?.name ||
+                session.user.email?.split('@')[0] ||
+                'there';
             const welcome = document.getElementById('welcome-message');
-            if (welcome) welcome.textContent = `Welcome back, ${firstName}.`;
+            if (welcome) welcome.textContent = `Welcome back, ${displayName}.`;
 
             const userId = session.user.id;
             const [savedResult, applicationsResult] = await Promise.all([
