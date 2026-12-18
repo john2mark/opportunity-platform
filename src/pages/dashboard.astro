@@ -3,89 +3,202 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Dashboard — Oppvia">
-    <section class="py-16" aria-labelledby="dashboard-title">
+    <section class="py-12 sm:py-16" aria-labelledby="dashboard-title">
         <div id="dashboard-loading" class="py-20 text-center" role="status" aria-live="polite">
-            <p class="text-white/70">Checking your account…</p>
+            <p class="text-white/70">Preparing your workspace…</p>
         </div>
 
-        <div id="dashboard-error" class="hidden py-20 text-center" role="alert">
-            <h1 class="text-2xl font-bold mb-3">We couldn’t verify your account</h1>
-            <p class="text-white/70 mb-6">Try again. If the problem continues, sign in again.</p>
-            <button id="retry-session" type="button" class="btn btn-primary">Try again</button>
-            <a href="/login" class="btn btn-outline text-white ml-2">Sign in</a>
+        <div id="dashboard-error" class="hidden py-12 text-center" role="alert">
+            <h1 class="text-2xl font-bold mb-3">We couldn’t load your workspace</h1>
+            <p class="text-white/70 mb-6">Your account is signed in, but we couldn’t retrieve your activity. Please try again.</p>
+            <button id="retry-dashboard" type="button" class="op-btn op-btn-primary">Try again</button>
         </div>
 
         <div id="dashboard-content" class="hidden">
-            <div class="mb-10">
-                <p class="text-white/60 text-sm mb-2" id="welcome-message">Welcome back</p>
-                <h1 id="dashboard-title" class="text-4xl sm:text-5xl font-extrabold">Your Dashboard</h1>
-                <p class="text-white/70 mt-4 max-w-2xl">Discover, save, and track opportunities that match your goals.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <section class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                    <h2 class="text-xl font-bold mb-2">Discover opportunities</h2>
-                    <p class="text-white/70 mb-6">Browse scholarships, fellowships, research positions, grants, and other opportunities.</p>
-                    <a href="/opportunities" class="btn btn-primary">Explore opportunities</a>
-                </section>
-                <section class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                    <h2 class="text-xl font-bold mb-2">Saved opportunities</h2>
-                    <p class="text-white/70 mb-6">Return to opportunities you have bookmarked.</p>
-                    <a href="/saved" class="btn btn-outline text-white">View saved</a>
-                </section>
-                <section class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                    <h2 class="text-xl font-bold mb-2">Your applications</h2>
-                    <p class="text-white/70 mb-6">Review the applications you are tracking, including deadlines and progress.</p>
-                    <a href="/applications" class="btn btn-outline text-white">View applications</a>
-                </section>
-            </div>
+            <header class="mb-10">
+                <p class="text-white/70 mb-2" id="welcome-message">Welcome back.</p>
+                <h1 id="dashboard-title" class="text-4xl sm:text-5xl font-semibold tracking-tight">Your opportunity workspace</h1>
+                <p class="text-white/70 mt-4 max-w-2xl">Keep track of the opportunities that interest you and the applications that need your attention.</p>
+            </header>
+
+            <section aria-label="Your activity" class="mb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <article class="op-card">
+                        <p class="text-sm text-white/70 mb-3">Saved opportunities</p>
+                        <p id="saved-total" class="text-3xl font-semibold tabular-nums">—</p>
+                        <a href="/saved" class="inline-flex mt-4 text-sm font-semibold text-blue-300 hover:text-white">View saved opportunities →</a>
+                    </article>
+                    <article class="op-card">
+                        <p class="text-sm text-white/70 mb-3">Applications tracked</p>
+                        <p id="applications-total" class="text-3xl font-semibold tabular-nums">—</p>
+                        <a href="/applications" class="inline-flex mt-4 text-sm font-semibold text-blue-300 hover:text-white">View applications →</a>
+                    </article>
+                    <article class="op-card">
+                        <p class="text-sm text-white/70 mb-3">Upcoming deadlines</p>
+                        <p id="deadlines-total" class="text-3xl font-semibold tabular-nums">—</p>
+                        <p class="text-sm text-white/60 mt-4">Across your saved opportunities and tracked applications</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div>
+                    <div class="flex items-baseline justify-between gap-4 mb-4">
+                        <h2 class="text-xl font-semibold">Recently saved</h2>
+                        <a href="/saved" class="text-sm text-blue-300 hover:text-white">See all</a>
+                    </div>
+                    <div id="recent-saved" class="op-surface-soft p-5" aria-live="polite">
+                        <p class="text-white/60 text-sm">Loading saved opportunities…</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-baseline justify-between gap-4 mb-4">
+                        <h2 class="text-xl font-semibold">Application progress</h2>
+                        <a href="/applications" class="text-sm text-blue-300 hover:text-white">Manage applications</a>
+                    </div>
+                    <div id="recent-applications" class="op-surface-soft p-5" aria-live="polite">
+                        <p class="text-white/60 text-sm">Loading applications…</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="op-surface-soft p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                <div>
+                    <h2 class="text-xl font-semibold mb-2">Find your next opportunity</h2>
+                    <p class="text-white/70">Explore scholarships, fellowships, research roles, internships and grants.</p>
+                </div>
+                <a href="/opportunities" class="op-btn op-btn-primary shrink-0">Explore opportunities</a>
+            </section>
+
             <div class="mt-10">
-                <button id="sign-out" type="button" class="btn btn-outline text-white">Sign out</button>
+                <button id="sign-out" type="button" class="op-btn op-btn-outline">Sign out</button>
             </div>
         </div>
     </section>
+
     <script>
         import { supabase } from '../lib/supabase';
 
         const loading = document.getElementById('dashboard-loading');
         const dashboard = document.getElementById('dashboard-content');
         const errorPanel = document.getElementById('dashboard-error');
-        const welcomeMessage = document.getElementById('welcome-message');
+        const retryButton = document.getElementById('retry-dashboard');
         const signOutButton = document.getElementById('sign-out') as HTMLButtonElement | null;
-        const retryButton = document.getElementById('retry-session') as HTMLButtonElement | null;
         let redirecting = false;
 
-        function showError() {
+        const escapeHtml = (value: unknown) => String(value ?? '')
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+
+        const formatDate = (value: string | null | undefined) => {
+            if (!value) return 'No deadline set';
+            const date = new Date(`${value.slice(0, 10)}T00:00:00`);
+            return Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+        };
+
+        const showError = () => {
             loading?.classList.add('hidden');
             dashboard?.classList.add('hidden');
             errorPanel?.classList.remove('hidden');
-        }
+        };
 
-        async function verifySession() {
-            loading?.classList.remove('hidden');
-            errorPanel?.classList.add('hidden');
-            dashboard?.classList.add('hidden');
+        const renderList = (targetId: string, items: any[], kind: 'saved' | 'application') => {
+            const target = document.getElementById(targetId);
+            if (!target) return;
 
-            const { data, error } = await supabase.auth.getSession();
-            if (error) {
-                showError();
+            if (!items.length) {
+                target.innerHTML = kind === 'saved'
+                    ? '<p class="text-white/70 text-sm">No saved opportunities yet. Browse opportunities and save the ones you want to revisit.</p><a class="inline-flex mt-4 text-sm font-semibold text-blue-300" href="/opportunities">Explore opportunities →</a>'
+                    : '<p class="text-white/70 text-sm">You haven’t added any applications yet. Start tracking an opportunity when you apply.</p><a class="inline-flex mt-4 text-sm font-semibold text-blue-300" href="/applications">Go to applications →</a>';
                 return;
             }
 
-            if (!data.session?.user) {
+            target.innerHTML = items.slice(0, 4).map((item) => {
+                const opportunity = Array.isArray(item.Opportunities) ? item.Opportunities[0] : item.Opportunities;
+                const title = opportunity?.Title || 'Untitled opportunity';
+                const status = item.status ? `<span class="text-xs text-white/70">${escapeHtml(item.status.replaceAll('_', ' '))}</span>` : '';
+                const deadline = item.deadline_at_application || opportunity?.Deadline;
+                return `<article class="py-3 border-b border-white/10 last:border-0">
+                    <a class="font-medium text-white hover:text-blue-300" href="${kind === 'saved' ? '/saved' : '/applications'}">${escapeHtml(title)}</a>
+                    <div class="flex flex-wrap justify-between gap-2 mt-2 text-sm text-white/60">
+                        <span>${kind === 'saved' ? 'Saved' : status}</span>
+                        <span>${deadline ? `Deadline: ${formatDate(deadline)}` : 'No deadline recorded'}</span>
+                    </div>
+                </article>`;
+            }).join('');
+        };
+
+        async function loadDashboard() {
+            loading?.classList.remove('hidden');
+            dashboard?.classList.add('hidden');
+            errorPanel?.classList.add('hidden');
+
+            const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+            if (sessionError) { showError(); return; }
+            if (!session?.user) {
                 redirecting = true;
                 window.location.replace('/login');
                 return;
             }
 
-            const user = data.session.user;
-            const name = user.user_metadata?.full_name || user.email || 'there';
-            if (welcomeMessage) welcomeMessage.textContent = `Welcome back, ${name}`;
+            const fullName = session.user.user_metadata?.full_name || session.user.user_metadata?.name || '';
+            const firstName = fullName.trim().split(/\s+/)[0] || session.user.email?.split('@')[0] || 'there';
+            const welcome = document.getElementById('welcome-message');
+            if (welcome) welcome.textContent = `Welcome back, ${firstName}.`;
+
+            const userId = session.user.id;
+            const [savedResult, applicationsResult] = await Promise.all([
+                supabase.from('saved_opportunities')
+                    .select('id, saved_at, Opportunities ( Id, Title, Deadline )')
+                    .eq('user_id', userId)
+                    .order('saved_at', { ascending: false }),
+                supabase.from('applications')
+                    .select('id, status, created_at, deadline_at_application, Opportunities ( Id, Title, Deadline )')
+                    .eq('user_id', userId)
+                    .order('created_at', { ascending: false })
+            ]);
+
+            if (savedResult.error || applicationsResult.error) {
+                console.error('Dashboard data error:', savedResult.error || applicationsResult.error);
+                showError();
+                return;
+            }
+
+            const saved = savedResult.data ?? [];
+            const applications = applicationsResult.data ?? [];
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const deadlines = new Set<string>();
+
+            for (const item of saved) {
+                const opportunity = Array.isArray(item.Opportunities) ? item.Opportunities[0] : item.Opportunities;
+                const date = opportunity?.Deadline;
+                if (date && new Date(`${date.slice(0, 10)}T00:00:00`) >= today) deadlines.add(date.slice(0, 10));
+            }
+            for (const item of applications) {
+                const opportunity = Array.isArray(item.Opportunities) ? item.Opportunities[0] : item.Opportunities;
+                const date = item.deadline_at_application || opportunity?.Deadline;
+                if (date && new Date(`${date.slice(0, 10)}T00:00:00`) >= today) deadlines.add(date.slice(0, 10));
+            }
+
+            const savedTotal = document.getElementById('saved-total');
+            const applicationsTotal = document.getElementById('applications-total');
+            const deadlinesTotal = document.getElementById('deadlines-total');
+            if (savedTotal) savedTotal.textContent = String(saved.length);
+            if (applicationsTotal) applicationsTotal.textContent = String(applications.length);
+            if (deadlinesTotal) deadlinesTotal.textContent = String(deadlines.size);
+
+            renderList('recent-saved', saved, 'saved');
+            renderList('recent-applications', applications, 'application');
 
             loading?.classList.add('hidden');
             dashboard?.classList.remove('hidden');
         }
 
-        retryButton?.addEventListener('click', () => void verifySession());
+        retryButton?.addEventListener('click', () => void loadDashboard());
 
         const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
             if (event === 'SIGNED_OUT' || (event === 'TOKEN_REFRESHED' && !session)) {
@@ -107,6 +220,6 @@ import Layout from '../layouts/Layout.astro';
         });
 
         window.addEventListener('pagehide', () => authListener.subscription.unsubscribe(), { once: true });
-        void verifySession();
+        void loadDashboard();
     </script>
 </Layout>
