@@ -3,50 +3,110 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Dashboard — Oppvia">
-    <section class="py-16">
-        <div class="mb-10">
-            <p class="text-white/60 text-sm mb-2" id="welcome-message">Welcome back</p>
-            <h1 class="text-4xl sm:text-5xl font-extrabold">Your Dashboard</h1>
-            <p class="text-white/70 mt-4 max-w-2xl">Discover, save, and track opportunities that match your goals.</p>
+    <section class="py-16" aria-labelledby="dashboard-title">
+        <div id="dashboard-loading" class="py-20 text-center" role="status" aria-live="polite">
+            <p class="text-white/70">Checking your account…</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                <div class="text-3xl mb-4" aria-hidden="true">🔎</div>
-                <h2 class="text-xl font-bold mb-2">Discover</h2>
-                <p class="text-white/70 mb-6">Browse scholarships, fellowships, research positions, grants, and other opportunities.</p>
-                <a href="/opportunities" class="btn btn-primary">Explore</a>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                <div class="text-3xl mb-4" aria-hidden="true">⭐</div>
-                <h2 class="text-xl font-bold mb-2">Saved</h2>
-                <p class="text-white/70 mb-6">Keep track of opportunities you want to apply for.</p>
-                <a href="/saved" class="btn btn-outline text-white">View Saved</a>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                <div class="text-3xl mb-4" aria-hidden="true">📋</div>
-                <h2 class="text-xl font-bold mb-2">Applications</h2>
-                <p class="text-white/70 mb-6">Track your applications, deadlines, and progress.</p>
-                <a href="/applications" class="btn btn-outline text-white">View Applications</a>
-            </div>
+
+        <div id="dashboard-error" class="hidden py-20 text-center" role="alert">
+            <h1 class="text-2xl font-bold mb-3">We couldn’t verify your account</h1>
+            <p class="text-white/70 mb-6">Try again. If the problem continues, sign in again.</p>
+            <button id="retry-session" type="button" class="btn btn-primary">Try again</button>
+            <a href="/login" class="btn btn-outline text-white ml-2">Sign in</a>
         </div>
-        <div class="mt-10">
-            <button id="sign-out" type="button" class="btn btn-outline text-white">Sign out</button>
+
+        <div id="dashboard-content" class="hidden">
+            <div class="mb-10">
+                <p class="text-white/60 text-sm mb-2" id="welcome-message">Welcome back</p>
+                <h1 id="dashboard-title" class="text-4xl sm:text-5xl font-extrabold">Your Dashboard</h1>
+                <p class="text-white/70 mt-4 max-w-2xl">Discover, save, and track opportunities that match your goals.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <section class="p-6 rounded-2xl bg-white/10 border border-white/10">
+                    <h2 class="text-xl font-bold mb-2">Discover opportunities</h2>
+                    <p class="text-white/70 mb-6">Browse scholarships, fellowships, research positions, grants, and other opportunities.</p>
+                    <a href="/opportunities" class="btn btn-primary">Explore opportunities</a>
+                </section>
+                <section class="p-6 rounded-2xl bg-white/10 border border-white/10">
+                    <h2 class="text-xl font-bold mb-2">Saved opportunities</h2>
+                    <p class="text-white/70 mb-6">Return to opportunities you have bookmarked.</p>
+                    <a href="/saved" class="btn btn-outline text-white">View saved</a>
+                </section>
+                <section class="p-6 rounded-2xl bg-white/10 border border-white/10">
+                    <h2 class="text-xl font-bold mb-2">Your applications</h2>
+                    <p class="text-white/70 mb-6">Review the applications you are tracking, including deadlines and progress.</p>
+                    <a href="/applications" class="btn btn-outline text-white">View applications</a>
+                </section>
+            </div>
+            <div class="mt-10">
+                <button id="sign-out" type="button" class="btn btn-outline text-white">Sign out</button>
+            </div>
         </div>
     </section>
     <script>
         import { supabase } from '../lib/supabase';
+
+        const loading = document.getElementById('dashboard-loading');
+        const dashboard = document.getElementById('dashboard-content');
+        const errorPanel = document.getElementById('dashboard-error');
         const welcomeMessage = document.getElementById('welcome-message');
         const signOutButton = document.getElementById('sign-out') as HTMLButtonElement | null;
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user && welcomeMessage) {
-            const name = user.user_metadata?.full_name || user.email || 'there';
-            welcomeMessage.textContent = `Welcome back, ${name}`;
+        const retryButton = document.getElementById('retry-session') as HTMLButtonElement | null;
+        let redirecting = false;
+
+        function showError() {
+            loading?.classList.add('hidden');
+            dashboard?.classList.add('hidden');
+            errorPanel?.classList.remove('hidden');
         }
-        signOutButton?.addEventListener('click', async () => {
-            if (signOutButton) { signOutButton.disabled = true; signOutButton.textContent = 'Signing out…'; }
-            const { error } = await supabase.auth.signOut();
-            if (!error) window.location.assign('/login');
-            else if (signOutButton) { signOutButton.disabled = false; signOutButton.textContent = 'Sign out'; }
+
+        async function verifySession() {
+            loading?.classList.remove('hidden');
+            errorPanel?.classList.add('hidden');
+            dashboard?.classList.add('hidden');
+
+            const { data, error } = await supabase.auth.getSession();
+            if (error) {
+                showError();
+                return;
+            }
+
+            if (!data.session?.user) {
+                redirecting = true;
+                window.location.replace('/login');
+                return;
+            }
+
+            const user = data.session.user;
+            const name = user.user_metadata?.full_name || user.email || 'there';
+            if (welcomeMessage) welcomeMessage.textContent = `Welcome back, ${name}`;
+
+            loading?.classList.add('hidden');
+            dashboard?.classList.remove('hidden');
+        }
+
+        retryButton?.addEventListener('click', () => void verifySession());
+
+        const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_OUT' || (event === 'TOKEN_REFRESHED' && !session)) {
+                if (!redirecting) window.location.replace('/login');
+            }
         });
+
+        signOutButton?.addEventListener('click', async () => {
+            signOutButton.disabled = true;
+            signOutButton.textContent = 'Signing out…';
+            const { error } = await supabase.auth.signOut();
+            if (!error) {
+                redirecting = true;
+                window.location.replace('/login');
+                return;
+            }
+            signOutButton.disabled = false;
+            signOutButton.textContent = 'Sign out';
+        });
+
+        window.addEventListener('pagehide', () => authListener.subscription.unsubscribe(), { once: true });
+        void verifySession();
     </script>
 </Layout>
