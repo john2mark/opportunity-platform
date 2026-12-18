@@ -174,13 +174,14 @@ const navItems = [
 
     const updateHeader = (user: any) => {
         if (user) {
-            const fullName =
+            const displayName =
                 user.user_metadata?.full_name ||
-                user.email ||
+                user.user_metadata?.name ||
+                user.email?.split('@')[0] ||
                 'Account';
 
             if (userName) {
-                userName.textContent = fullName;
+                userName.textContent = displayName;
             }
 
             if (loggedOut) {
