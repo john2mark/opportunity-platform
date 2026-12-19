@@ -64,6 +64,17 @@ const navItems = [
                     gap: 10px;
                 "
             >
+                <button
+                    id="op-theme-toggle"
+                    class="op-theme-toggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                >
+                    <span id="op-theme-icon" aria-hidden="true">☾</span>
+                    <span id="op-theme-label">Dark mode</span>
+                </button>
+
                 <!-- AI -->
                 <a
                     href="/ai"
@@ -129,11 +140,73 @@ const navItems = [
             </div>
 
         </div>
+
+        <details class="op-mobile-menu">
+            <summary aria-label="Open navigation menu">
+                <span class="op-mobile-menu-label">Menu</span>
+                <span class="op-mobile-menu-icon" aria-hidden="true">☰</span>
+            </summary>
+            <nav class="op-mobile-menu-panel" aria-label="Mobile navigation">
+                <button
+                    id="op-theme-toggle-mobile"
+                    class="op-theme-toggle-mobile"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                >
+                    <span id="op-theme-icon-mobile" aria-hidden="true">☾</span>
+                    <span id="op-theme-label-mobile">Dark mode</span>
+                </button>
+                {navItems.map((item) => (
+                    <a href={item.href}>{item.linkText}</a>
+                ))}
+                <a id="mobile-sign-in" href="/login">Sign in</a>
+                <a id="mobile-create-account" href="/signup">Create account</a>
+                <a id="mobile-dashboard" href="/dashboard" style="display:none;">Dashboard</a>
+                <a id="mobile-saved" href="/saved" style="display:none;">Saved opportunities</a>
+                <a id="mobile-applications" href="/applications" style="display:none;">My applications</a>
+                <button id="mobile-sign-out" type="button" style="display:none;">Sign out</button>
+            </nav>
+        </details>
     </div>
 </header>
 
 <script>
     import { supabase } from '../lib/supabase';
+    // User-selected appearance is stored locally on this browser.
+    const themeButtons = [
+        document.getElementById('op-theme-toggle'),
+        document.getElementById('op-theme-toggle-mobile')
+    ].filter((button): button is HTMLButtonElement => button instanceof HTMLButtonElement);
+
+    const applyTheme = (theme: 'light' | 'dark') => {
+        document.documentElement.dataset.theme = theme;
+        try {
+            localStorage.setItem('oppvia-theme', theme);
+        } catch {
+            // Theme still applies for the current page if storage is unavailable.
+        }
+        const dark = theme === 'dark';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B1220' : '#FFFFFF');
+        themeButtons.forEach((button) => {
+            button.setAttribute('aria-pressed', String(dark));
+            button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            const icon = button.querySelector('[aria-hidden="true"]');
+            const label = button.querySelector('span:last-child');
+            if (icon) icon.textContent = dark ? '☀' : '☾';
+            if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+        });
+    };
+
+    const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyTheme(currentTheme);
+    themeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+        });
+    });
+
 
     const loggedOut =
         document.getElementById('header-logged-out');
@@ -146,16 +219,23 @@ const navItems = [
 
     const signOutButton =
         document.getElementById('header-sign-out');
+    const mobileSignIn = document.getElementById('mobile-sign-in');
+    const mobileCreateAccount = document.getElementById('mobile-create-account');
+    const mobileDashboard = document.getElementById('mobile-dashboard');
+    const mobileSaved = document.getElementById('mobile-saved');
+    const mobileApplications = document.getElementById('mobile-applications');
+    const mobileSignOut = document.getElementById('mobile-sign-out');
 
     const updateHeader = (user: any) => {
         if (user) {
-            const fullName =
+            const displayName =
                 user.user_metadata?.full_name ||
-                user.email ||
+                user.user_metadata?.name ||
+                user.email?.split('@')[0] ||
                 'Account';
 
             if (userName) {
-                userName.textContent = fullName;
+                userName.textContent = displayName;
             }
 
             if (loggedOut) {
@@ -165,6 +245,12 @@ const navItems = [
             if (loggedIn) {
                 loggedIn.style.display = 'flex';
             }
+            if (mobileSignIn) mobileSignIn.style.display = 'none';
+            if (mobileCreateAccount) mobileCreateAccount.style.display = 'none';
+            if (mobileDashboard) mobileDashboard.style.display = 'block';
+            if (mobileSaved) mobileSaved.style.display = 'block';
+            if (mobileApplications) mobileApplications.style.display = 'block';
+            if (mobileSignOut) mobileSignOut.style.display = 'block';
         } else {
             if (loggedOut) {
                 loggedOut.style.display = 'flex';
@@ -173,6 +259,12 @@ const navItems = [
             if (loggedIn) {
                 loggedIn.style.display = 'none';
             }
+            if (mobileSignIn) mobileSignIn.style.display = 'block';
+            if (mobileCreateAccount) mobileCreateAccount.style.display = 'block';
+            if (mobileDashboard) mobileDashboard.style.display = 'none';
+            if (mobileSaved) mobileSaved.style.display = 'none';
+            if (mobileApplications) mobileApplications.style.display = 'none';
+            if (mobileSignOut) mobileSignOut.style.display = 'none';
         }
     };
 
@@ -189,18 +281,21 @@ const navItems = [
     });
 
     // Sign out.
-    signOutButton?.addEventListener('click', async () => {
-        signOutButton.textContent = 'Signing out...';
-        signOutButton.disabled = true;
+    const handleSignOut = async (button: HTMLButtonElement) => {
+        button.textContent = 'Signing out...';
+        button.disabled = true;
 
         const { error } = await supabase.auth.signOut();
 
         if (!error) {
-            window.location.href = '/login';
+            window.location.href = '/';
         } else {
-            signOutButton.textContent = 'Sign out';
-            signOutButton.disabled = false;
+            button.textContent = 'Sign out';
+            button.disabled = false;
             console.error('Sign out failed:', error);
         }
-    });
+    };
+
+    signOutButton?.addEventListener('click', () => handleSignOut(signOutButton));
+    mobileSignOut?.addEventListener('click', () => handleSignOut(mobileSignOut));
 </script>

@@ -1,214 +1,116 @@
-<footer
-    style="
-        margin-top: 80px;
-        border-top: 1px solid rgba(255,255,255,0.08);
-        background: rgba(7,11,20,0.65);
-    "
->
-    <div class="op-container" style="padding: 48px 0 28px;">
-
-        <div
-            style="
-                display: grid;
-                grid-template-columns: 2fr repeat(3, 1fr);
-                gap: 40px;
-            "
-        >
-
-            <!-- Brand -->
-            <div>
-                <a
-                    href="/"
-                    class="op-brand"
-                    style="display:inline-flex; text-decoration:none;"
-                >
-                    <span class="op-brand-mark">
-                        O
-                    </span>
-
-                    <span>
-                        Oppvia
-                    </span>
+<footer class="op-footer">
+    <div class="op-container op-footer-inner">
+        <div class="op-footer-grid">
+            <div class="op-footer-brand">
+                <a href="/" class="op-brand" aria-label="Oppvia home">
+                    <span class="op-brand-mark">O</span>
+                    <span>Oppvia</span>
                 </a>
-
-                <p
-                    style="
-                        max-width: 340px;
-                        margin-top: 16px;
-                        color: #94a3b8;
-                        font-size: 14px;
-                        line-height: 1.7;
-                    "
-                >
-                    Discover opportunities that move your
-                    education, research, and career forward.
-                </p>
+                <p>Discover opportunities that move your education, research, and career forward.</p>
             </div>
 
-            <!-- Explore -->
             <div>
-                <h3
-                    style="
-                        margin-bottom: 14px;
-                        color: #f8fafc;
-                        font-size: 14px;
-                        font-weight: 700;
-                    "
-                >
-                    Explore
-                </h3>
-
-                <div style="display:grid; gap:10px;">
-                    <a href="/opportunities" class="op-footer-link">
-                        Opportunities
-                    </a>
-
-                    <a href="/opportunities?type=Scholarship" class="op-footer-link">
-                        Scholarships
-                    </a>
-
-                    <a href="/opportunities?type=Fellowship" class="op-footer-link">
-                        Fellowships
-                    </a>
-
-                    <a href="/opportunities?type=Research%20Position" class="op-footer-link">
-                        Research Positions
-                    </a>
-                </div>
+                <h2>Explore</h2>
+                <nav aria-label="Explore links">
+                    <a href="/opportunities">All opportunities</a>
+                    <a href="/opportunities?type=Scholarship">Scholarships</a>
+                    <a href="/opportunities?type=Fellowship">Fellowships</a>
+                    <a href="/opportunities?type=Research%20Position">Research positions</a>
+                </nav>
             </div>
 
-            <!-- Platform -->
             <div>
-                <h3
-                    style="
-                        margin-bottom: 14px;
-                        color: #f8fafc;
-                        font-size: 14px;
-                        font-weight: 700;
-                    "
-                >
-                    Platform
-                </h3>
-
-                <div style="display:grid; gap:10px;">
-                    <a href="/ai" class="op-footer-link">
-                        AI Assistant
-                    </a>
-
-                    <a href="/saved" class="op-footer-link">
-                        Saved Opportunities
-                    </a>
-
-                    <a href="/applications" class="op-footer-link">
-                        Applications
-                    </a>
-
-                    <a href="/alerts" class="op-footer-link">
-                        Alerts
-                    </a>
-                </div>
+                <h2>Your workspace</h2>
+                <nav aria-label="Workspace links">
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/saved">Saved opportunities</a>
+                    <a href="/applications">Applications</a>
+                </nav>
             </div>
-
-            <!-- Support -->
-            <div>
-                <h3
-                    style="
-                        margin-bottom: 14px;
-                        color: #f8fafc;
-                        font-size: 14px;
-                        font-weight: 700;
-                    "
-                >
-                    Support
-                </h3>
-
-                <div style="display:grid; gap:10px;">
-                    <a href="/help" class="op-footer-link">
-                        Help Center
-                    </a>
-
-                    <a href="/contact" class="op-footer-link">
-                        Contact
-                    </a>
-
-                    <a href="/report" class="op-footer-link">
-                        Report an Opportunity
-                    </a>
-                </div>
-            </div>
-
         </div>
 
-        <!-- Bottom -->
-        <div
-            style="
-                display:flex;
-                justify-content:space-between;
-                align-items:center;
-                gap:20px;
-                flex-wrap:wrap;
-                margin-top:48px;
-                padding-top:20px;
-                border-top:1px solid rgba(255,255,255,0.06);
-            "
-        >
-
-            <p
-                style="
-                    margin:0;
-                    color:#64748b;
-                    font-size:13px;
-                "
-            >
-                © {new Date().getFullYear()} Oppvia. All rights reserved.
-            </p>
-
-            <div
-                style="
-                    display:flex;
-                    gap:18px;
-                    flex-wrap:wrap;
-                "
-            >
-                <a href="/privacy" class="op-footer-link">
-                    Privacy
-                </a>
-
-                <a href="/terms" class="op-footer-link">
-                    Terms
-                </a>
-
-                <a href="/cookies" class="op-footer-link">
-                    Cookies
-                </a>
-            </div>
-
+        <div class="op-footer-bottom">
+            <p>© {new Date().getFullYear()} Oppvia. All rights reserved.</p>
         </div>
-
     </div>
 </footer>
 
 <style>
-    .op-footer-link {
-        color: #94a3b8;
+    .op-footer {
+        margin-top: 5rem;
+        border-top: 1px solid var(--op-border);
+        background: var(--op-surface);
+    }
+
+    .op-footer-inner {
+        padding-block: 3rem 1.5rem;
+    }
+
+    .op-footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
+    }
+
+    .op-footer-brand p {
+        max-width: 22rem;
+        margin: 1rem 0 0;
+        color: var(--op-text-muted);
+        font-size: .9rem;
+        line-height: 1.7;
+    }
+
+    .op-footer h2 {
+        margin: 0 0 1rem;
+        color: var(--op-text);
+        font-size: .95rem;
+        font-weight: 650;
+    }
+
+    .op-footer nav {
+        display: grid;
+        gap: .75rem;
+    }
+
+    .op-footer nav a,
+    .op-footer-bottom p {
+        color: var(--op-text-muted);
+        font-size: .875rem;
         text-decoration: none;
-        font-size: 13px;
+    }
+
+    .op-footer nav a {
         transition: color 180ms ease;
     }
 
-    .op-footer-link:hover {
-        color: #c4b5fd;
+    .op-footer nav a:hover {
+        color: var(--op-text);
     }
 
-    @media (max-width: 768px) {
-        .op-container > div:first-child {
-            grid-template-columns: 1fr 1fr !important;
+    .op-footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--op-border);
+    }
+
+    .op-footer-bottom p {
+        margin: 0;
+    }
+
+    @media (max-width: 640px) {
+        .op-footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 1.25rem;
+        }
+
+        .op-footer-brand {
+            grid-column: 1 / -1;
         }
     }
 
-    @media (max-width: 480px) {
-        .op-container > div:first-child {
-            grid-template-columns: 1fr !important;
+    @media (prefers-reduced-motion: reduce) {
+        .op-footer nav a {
+            transition: none;
         }
     }
 </style>

@@ -13,12 +13,12 @@ import Layout from '../layouts/Layout.astro';
                 <span
                     class="inline-flex items-center gap-2
                     px-4 py-2 rounded-full
-                    bg-purple-500/10
-                    border border-purple-400/20
-                    text-purple-200
+                    bg-blue-500/10
+                    border border-blue-400/20
+                    text-blue-200
                     text-sm font-semibold"
                 >
-                    ⭐ Your saved opportunities
+                    Your saved opportunities
                 </span>
             </div>
 
@@ -43,20 +43,19 @@ import Layout from '../layouts/Layout.astro';
             class="rounded-3xl
             border border-white/10
             bg-white/[0.04]
-            backdrop-blur-xl
+            
             p-10
             text-center"
         >
 
             <div class="text-4xl mb-4">
-                ⭐
-            </div>
+                </div>
 
             <h2 class="text-xl font-bold mb-2">
                 Loading your saved opportunities...
             </h2>
 
-            <p class="text-slate-500">
+            <p class="text-slate-400">
                 Checking your account.
             </p>
 
@@ -70,7 +69,7 @@ import Layout from '../layouts/Layout.astro';
             rounded-3xl
             border border-white/10
             bg-white/[0.04]
-            backdrop-blur-xl
+            
             p-8 sm:p-10
             text-center"
         >
@@ -156,7 +155,7 @@ import Layout from '../layouts/Layout.astro';
                     <p
                         id="saved-count"
                         class="text-sm
-                        text-slate-500 mt-1"
+                        text-slate-400 mt-1"
                     >
                         0 opportunities
                     </p>
@@ -183,7 +182,7 @@ import Layout from '../layouts/Layout.astro';
                 rounded-3xl
                 border border-white/10
                 bg-white/[0.04]
-                backdrop-blur-xl
+                
                 p-8 sm:p-12
                 text-center"
             >
@@ -374,7 +373,7 @@ import Layout from '../layouts/Layout.astro';
                         bg-white/[0.04]
                         p-6
                         transition
-                        hover:border-purple-400/30
+                        hover:border-blue-400/30
                         hover:bg-white/[0.06]`;
 
 
@@ -402,7 +401,7 @@ import Layout from '../layouts/Layout.astro';
                         opportunity.City
                             ? `
                                 <p
-                                    class="text-slate-500
+                                    class="text-slate-400
                                     text-sm mb-4"
                                 >
                                     📍
@@ -449,9 +448,9 @@ import Layout from '../layouts/Layout.astro';
                                     font-medium
                                     px-2.5 py-1
                                     rounded-lg
-                                    bg-purple-500/10
-                                    border border-purple-400/20
-                                    text-purple-300"
+                                    bg-blue-500/10
+                                    border border-blue-400/20
+                                    text-blue-300"
                                 >
                                     ${escapeHtml(
                                         opportunity.Discipline
@@ -495,7 +494,7 @@ import Layout from '../layouts/Layout.astro';
 
                                     <span
                                         class="text-sm
-                                        text-slate-500"
+                                        text-slate-400"
                                     >
                                         Deadline
                                     </span>
@@ -546,7 +545,7 @@ import Layout from '../layouts/Layout.astro';
 
                                 <p
                                     class="text-sm
-                                    text-purple-300
+                                    text-blue-300
                                     font-semibold mb-2"
                                 >
                                     ${escapeHtml(

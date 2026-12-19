@@ -2,50 +2,122 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Sign in — Opportunity Platform">
-    <section class="flex flex-col items-center justify-center text-center py-24">
+<Layout title="Sign in">
+    <section class="op-auth-wrap">
+        <div class="op-auth-card">
+            <p class="op-auth-kicker">YOUR OPPVIA ACCOUNT</p>
+            <h1>Welcome back</h1>
+            <p class="op-auth-intro">Sign in to save opportunities and keep your applications organised.</p>
 
-        <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">
-            Welcome back
-        </h1>
+            <form id="login-form" class="op-auth-form">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
 
-    <p class="text-white/70 max-w-md mb-8">
-        Sign in to discover opportunities, save your favourites,
-        and track your applications.
-    </p>
+                <div class="op-auth-password-heading">
+                    <label for="password">Password</label>
+                    <a href="/forgot-password">Forgot password?</a>
+                </div>
+                <div class="op-auth-password-field">
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                    <button type="button" id="toggle-password" class="op-auth-toggle" aria-label="Show password">Show</button>
+                </div>
 
-    <button
-        id="google-sign-in"
-        class="btn btn-lg btn-primary"
-    >
-        Continue with Google
-    </button>
+                <button id="email-submit" type="submit" class="op-btn op-btn-primary op-auth-submit">Sign in</button>
+                <p id="email-status" class="op-auth-status" role="status" aria-live="polite"></p>
+            </form>
 
-    <p id="status" class="mt-6 text-sm text-white/70"></p>
+            <div class="op-auth-divider"><span>or</span></div>
+            <button id="google-sign-in" type="button" class="op-btn op-btn-secondary op-auth-submit">Continue with Google</button>
+            <p id="google-status" class="op-auth-status" role="status" aria-live="polite"></p>
 
-</section>
+            <p class="op-auth-switch">New to Oppvia? <a href="/signup">Create an account</a></p>
+        </div>
+    </section>
 
-<script>
-    import { supabase } from '../lib/supabase';
+    <script>
+        import { supabase } from '../lib/supabase';
 
-    const button = document.getElementById('google-sign-in');
-    const status = document.getElementById('status');
+        const loginForm = document.getElementById('login-form') as HTMLFormElement | null;
+        const emailInput = document.getElementById('email') as HTMLInputElement | null;
+        const passwordInput = document.getElementById('password') as HTMLInputElement | null;
+        const emailSubmit = document.getElementById('email-submit') as HTMLButtonElement | null;
+        const emailStatus = document.getElementById('email-status');
+        const googleButton = document.getElementById('google-sign-in') as HTMLButtonElement | null;
+        const googleStatus = document.getElementById('google-status');
+        const togglePassword = document.getElementById('toggle-password') as HTMLButtonElement | null;
 
-    button?.addEventListener('click', async () => {
-        if (status) {
-            status.textContent = 'Connecting to Google...';
-        }
+        togglePassword?.addEventListener('click', () => {
+            if (!passwordInput) return;
+            const showing = passwordInput.type === 'text';
+            passwordInput.type = showing ? 'password' : 'text';
+            togglePassword.textContent = showing ? 'Show' : 'Hide';
+            togglePassword.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        });
 
-        const { error } = await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
-                redirectTo: `${window.location.origin}/dashboard`
+        loginForm?.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!emailInput || !passwordInput || !emailSubmit || !emailStatus) return;
+
+            emailStatus.textContent = '';
+            emailSubmit.disabled = true;
+            emailSubmit.textContent = 'Signing in…';
+
+            try {
+                const { error } = await supabase.auth.signInWithPassword({
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                });
+
+                if (error) throw error;
+                window.location.assign('/dashboard');
+            } catch (error) {
+                emailStatus.textContent = error instanceof Error ? error.message : 'Unable to sign in. Please try again.';
+            } finally {
+                emailSubmit.disabled = false;
+                emailSubmit.textContent = 'Sign in';
             }
         });
 
-        if (error && status) {
-            status.textContent = error.message;
-        }
-    });
-</script>
+        googleButton?.addEventListener('click', async () => {
+            if (!googleButton || !googleStatus) return;
+            googleStatus.textContent = '';
+            googleButton.disabled = true;
+            googleButton.textContent = 'Connecting to Google…';
+
+            try {
+                const { error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: { redirectTo: `${window.location.origin}/dashboard` }
+                });
+                if (error) throw error;
+            } catch (error) {
+                googleStatus.textContent = error instanceof Error ? error.message : 'Google sign-in could not be started. Please try again.';
+                googleButton.disabled = false;
+                googleButton.textContent = 'Continue with Google';
+            }
+        });
+    </script>
 </Layout>
+
+<style>
+    .op-auth-wrap { display: flex; justify-content: center; padding: clamp(3rem, 8vw, 6rem) 1.25rem; }
+    .op-auth-card { width: min(100%, 460px); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--op-surface); border: 1px solid var(--op-border); border-radius: var(--op-radius-lg); }
+    .op-auth-kicker { margin: 0 0 .8rem; color: var(--op-primary-light); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+    .op-auth-card h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.7rem); letter-spacing: -.04em; }
+    .op-auth-intro { margin: .75rem 0 1.75rem; color: var(--op-text-muted); line-height: 1.6; }
+    .op-auth-form { display: grid; gap: .6rem; }
+    .op-auth-form label, .op-auth-password-heading label { color: var(--op-text); font-size: .9rem; font-weight: 650; }
+    .op-auth-form input { width: 100%; min-height: 48px; padding: .75rem .85rem; color: var(--op-text); background: var(--op-bg); border: 1px solid var(--op-border-strong); border-radius: var(--op-radius-sm); }
+    .op-auth-form input:focus { outline: 2px solid var(--op-primary-light); outline-offset: 2px; }
+    .op-auth-password-heading { display: flex; justify-content: space-between; align-items: center; margin-top: .55rem; }
+    .op-auth-password-heading a, .op-auth-switch a { color: var(--op-primary-light); font-weight: 650; text-decoration: none; }
+    .op-auth-password-field { position: relative; }
+    .op-auth-password-field input { padding-right: 4.5rem; }
+    .op-auth-toggle { position: absolute; top: 50%; right: .8rem; transform: translateY(-50%); padding: .35rem; color: var(--op-primary-light); background: transparent; border: 0; cursor: pointer; }
+    .op-auth-submit { width: 100%; min-height: 48px; justify-content: center; margin-top: .75rem; cursor: pointer; }
+    .op-auth-submit:disabled { opacity: .65; cursor: wait; }
+    .op-auth-status { min-height: 1.25rem; margin: .2rem 0 0; color: var(--op-text-muted); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .op-auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0 .5rem; color: var(--op-text-muted); font-size: .8rem; }
+    .op-auth-divider::before, .op-auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--op-border); }
+    .op-auth-switch { margin: 1.5rem 0 0; color: var(--op-text-muted); text-align: center; font-size: .9rem; }
+</style>

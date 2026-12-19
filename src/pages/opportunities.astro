@@ -21,23 +21,10 @@ const countries = [
 
 <Layout title="Opportunities — Oppvia">
 
-    <section class="py-12 sm:py-16">
+    <section class="op-opportunities-page py-12 sm:py-16">
 
         <!-- PAGE HEADER -->
         <div class="mb-10">
-
-            <div class="mb-4">
-                <span
-                    class="inline-flex items-center gap-2
-                    px-4 py-2 rounded-full
-                    bg-purple-500/10
-                    border border-purple-400/20
-                    text-purple-200
-                    text-sm font-semibold"
-                >
-                    ✨ Discover your next opportunity
-                </span>
-            </div>
 
             <h1
                 class="text-4xl sm:text-5xl
@@ -57,14 +44,7 @@ const countries = [
 
 
         <!-- SEARCH + FILTERS -->
-        <div
-            class="rounded-3xl
-            border border-white/10
-            bg-white/[0.04]
-            backdrop-blur-xl
-            p-5 sm:p-6
-            mb-10"
-        >
+        <div class="op-opportunity-filter-panel p-5 sm:p-6 mb-10">
 
             <!-- SEARCH -->
             <div class="flex flex-col lg:flex-row lg:items-end gap-4">
@@ -81,27 +61,11 @@ const countries = [
 
                     <div class="relative">
 
-                        <span
-                            class="absolute left-4 top-1/2
-                            -translate-y-1/2
-                            text-slate-500"
-                        >
-                            🔎
-                        </span>
-
                         <input
                             id="opportunity-search"
                             type="search"
                             placeholder="Search title, institution, discipline..."
-                            class="w-full rounded-xl
-                            bg-slate-950/80
-                            border border-white/10
-                            px-11 py-3.5
-                            text-white
-                            placeholder:text-slate-500
-                            focus:outline-none
-                            focus:ring-2
-                            focus:ring-purple-500/40"
+                            class="op-opportunity-control w-full rounded-xl px-4 py-3.5"
                         />
 
                     </div>
@@ -142,14 +106,7 @@ const countries = [
 
                     <select
                         id="type-filter"
-                        class="w-full rounded-xl
-                        bg-slate-950
-                        border border-white/10
-                        px-4 py-3
-                        text-white
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-purple-500/40"
+                        class="op-opportunity-control w-full rounded-xl px-4 py-3"
                     >
                         <option value="">All types</option>
                         <option value="Scholarship">Scholarship</option>
@@ -181,14 +138,7 @@ const countries = [
 
                     <select
                         id="level-filter"
-                        class="w-full rounded-xl
-                        bg-slate-950
-                        border border-white/10
-                        px-4 py-3
-                        text-white
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-purple-500/40"
+                        class="op-opportunity-control w-full rounded-xl px-4 py-3"
                     >
                         <option value="">All levels</option>
                         <option value="Undergraduate">
@@ -222,14 +172,7 @@ const countries = [
 
                     <select
                         id="discipline-filter"
-                        class="w-full rounded-xl
-                        bg-slate-950
-                        border border-white/10
-                        px-4 py-3
-                        text-white
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-purple-500/40"
+                        class="op-opportunity-control w-full rounded-xl px-4 py-3"
                     >
                         <option value="">All disciplines</option>
                         <option value="Law">Law</option>
@@ -264,14 +207,7 @@ const countries = [
 
                     <select
                         id="funding-filter"
-                        class="w-full rounded-xl
-                        bg-slate-950
-                        border border-white/10
-                        px-4 py-3
-                        text-white
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-purple-500/40"
+                        class="op-opportunity-control w-full rounded-xl px-4 py-3"
                     >
                         <option value="">All funding</option>
                         <option value="Fully Funded">
@@ -304,14 +240,7 @@ const countries = [
 
                     <select
                         id="country-filter"
-                        class="w-full rounded-xl
-                        bg-slate-950
-                        border border-white/10
-                        px-4 py-3
-                        text-white
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-purple-500/40"
+                        class="op-opportunity-control w-full rounded-xl px-4 py-3"
                     >
                         <option value="">All countries</option>
 
@@ -346,7 +275,7 @@ const countries = [
 
                 <span
                     id="filter-status"
-                    class="text-sm text-slate-500"
+                    class="text-sm text-slate-400"
                 >
                     Showing all published opportunities
                 </span>
@@ -371,7 +300,7 @@ const countries = [
 
                 <p
                     id="result-count"
-                    class="text-sm text-slate-500 mt-1"
+                    class="text-sm text-slate-400 mt-1"
                 >
                     {opportunityList.length}
                     {
@@ -383,7 +312,7 @@ const countries = [
 
             </div>
 
-            <div class="text-sm text-slate-500">
+            <div class="text-sm text-slate-400">
                 Sorted by deadline
             </div>
 
@@ -427,14 +356,7 @@ const countries = [
             {
                 opportunityList.map((opportunity) => (
                     <article
-                        class="opportunity-card
-                        rounded-2xl
-                        border border-white/10
-                        bg-white/[0.04]
-                        p-6
-                        transition
-                        hover:border-purple-400/30
-                        hover:bg-white/[0.06]"
+                        class="opportunity-card op-opportunity-card p-6"
                         data-id={opportunity.Id}
                         data-title={opportunity.Title ?? ''}
                         data-institution={opportunity.Institution ?? ''}
@@ -454,9 +376,7 @@ const countries = [
                             <div class="flex-1">
 
                                 <p
-                                    class="text-sm
-                                    text-purple-300
-                                    font-semibold mb-2"
+                                    class="op-opportunity-type text-sm font-semibold mb-2"
                                 >
                                     {opportunity.Opportunity_type ??
                                         'Opportunity'}
@@ -478,13 +398,7 @@ const countries = [
                                 opportunity.Verification_status ===
                                     'verified' && (
                                     <span
-                                        class="shrink-0
-                                        text-xs font-semibold
-                                        px-2.5 py-1
-                                        rounded-full
-                                        bg-emerald-500/10
-                                        border border-emerald-400/20
-                                        text-emerald-300"
+                                        class="op-opportunity-verified shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md"
                                     >
                                         ✓ Verified
                                     </span>
@@ -512,10 +426,9 @@ const countries = [
                             (opportunity.Country ||
                                 opportunity.City) && (
                                 <p
-                                    class="text-slate-500
+                                    class="text-slate-400
                                     text-sm mb-4"
                                 >
-                                    📍
                                     {opportunity.City
                                         ? `${opportunity.City}, `
                                         : ''}
@@ -534,13 +447,7 @@ const countries = [
                             {
                                 opportunity.Academic_level && (
                                     <span
-                                        class="text-xs
-                                        font-medium
-                                        px-2.5 py-1
-                                        rounded-lg
-                                        bg-blue-500/10
-                                        border border-blue-400/20
-                                        text-blue-300"
+                                        class="op-opportunity-tag text-xs font-medium px-2.5 py-1 rounded-md"
                                     >
                                         {opportunity.Academic_level}
                                     </span>
@@ -550,13 +457,7 @@ const countries = [
                             {
                                 opportunity.Discipline && (
                                     <span
-                                        class="text-xs
-                                        font-medium
-                                        px-2.5 py-1
-                                        rounded-lg
-                                        bg-purple-500/10
-                                        border border-purple-400/20
-                                        text-purple-300"
+                                        class="op-opportunity-tag text-xs font-medium px-2.5 py-1 rounded-md"
                                     >
                                         {opportunity.Discipline}
                                     </span>
@@ -566,13 +467,7 @@ const countries = [
                             {
                                 opportunity.Funding_type && (
                                     <span
-                                        class="text-xs
-                                        font-medium
-                                        px-2.5 py-1
-                                        rounded-lg
-                                        bg-cyan-500/10
-                                        border border-cyan-400/20
-                                        text-cyan-300"
+                                        class="op-opportunity-tag op-opportunity-tag-funding text-xs font-medium px-2.5 py-1 rounded-md"
                                     >
                                         {opportunity.Funding_type}
                                     </span>
@@ -589,14 +484,12 @@ const countries = [
                                     class="flex
                                     items-center
                                     justify-between
-                                    border-t
-                                    border-white/10
-                                    pt-4 mb-5"
+                                    op-opportunity-deadline pt-4 mb-5"
                                 >
 
                                     <span
                                         class="text-sm
-                                        text-slate-500"
+                                        text-slate-400"
                                     >
                                         Deadline
                                     </span>
@@ -670,7 +563,7 @@ const countries = [
                                     opportunity.Official_url ?? ''
                                 }
                             >
-                                📋 Track application
+                                Track application
                             </button>
 
                         </div>
@@ -682,33 +575,23 @@ const countries = [
         </div>
 
 
-        <!-- EMPTY STATE -->
-        <div
-            id="empty-state"
-            class="hidden
-            text-center
-            py-20"
-        >
+        <!-- EMPTY STATE: only render when the database query succeeded -->
+        {
+            !error && (
+                <div
+                    id="empty-state"
+                    class="hidden text-center py-20"
+                >
+                    <h2 class="text-2xl font-bold mb-3">
+                        No opportunities found
+                    </h2>
 
-            <div class="text-5xl mb-5">
-                🔎
-            </div>
-
-            <h2
-                class="text-2xl
-                font-bold mb-3"
-            >
-                No opportunities found
-            </h2>
-
-            <p
-                class="text-slate-500
-                max-w-md mx-auto"
-            >
-                Try changing your search or clearing some filters.
-            </p>
-
-        </div>
+                    <p class="text-slate-400 max-w-md mx-auto">
+                        Try changing your search or clearing some filters.
+                    </p>
+                </div>
+            )
+        }
 
     </section>
 
@@ -1088,7 +971,7 @@ const countries = [
                 if (saved) {
 
                     htmlButton.textContent =
-                        '✓ Saved';
+                        'Saved';
 
                     htmlButton.classList.add(
                         'saved'
@@ -1097,7 +980,7 @@ const countries = [
                 } else {
 
                     htmlButton.textContent =
-                        '☆ Save';
+                        'Save';
 
                     htmlButton.classList.remove(
                         'saved'
@@ -1359,7 +1242,7 @@ const countries = [
                 if (tracked) {
 
                     htmlButton.textContent =
-                        '✓ Tracked';
+                        'Tracked';
 
                     htmlButton.classList.add(
                         'tracked'
@@ -1368,7 +1251,7 @@ const countries = [
                 } else {
 
                     htmlButton.textContent =
-                        '📋 Track application';
+                        'Track application';
 
                     htmlButton.classList.remove(
                         'tracked'
@@ -1904,6 +1787,31 @@ const countries = [
             }
         );
 
+
+        /* =====================================================
+           INITIALIZE FILTERS FROM URL
+        ===================================================== */
+
+        const initialParams = new URLSearchParams(window.location.search);
+        const initialType = initialParams.get('type');
+
+        const validTypes = [
+            'Scholarship',
+            'Fellowship',
+            'Research Position',
+            'Postdoctoral',
+            'Internship',
+            'Grant',
+            'Job'
+        ];
+
+        if (
+            initialType &&
+            validTypes.includes(initialType) &&
+            typeFilter
+        ) {
+            (typeFilter as HTMLSelectElement).value = initialType;
+        }
 
         /* =====================================================
            INITIALIZE

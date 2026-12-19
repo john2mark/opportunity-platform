@@ -3,16 +3,57 @@
 @tailwind utilities;
 
 @layer base {
-    h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+    html {
+        color-scheme: light;
+        scroll-behavior: smooth;
     }
 
-    h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+    body {
+        min-width: 320px;
+        background: var(--op-bg);
+        color: var(--op-text);
+        font-family: var(--op-font-body);
+        font-size: 1rem;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--op-text);
+        font-family: var(--op-font-display);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+
+    h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+    h3 { font-size: 1.375rem; }
+
+    p {
+        text-wrap: pretty;
     }
 
     a {
-        @apply underline transition hover:opacity-80;
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+        transition: color var(--op-motion-fast) var(--op-ease), opacity var(--op-motion-fast) var(--op-ease);
+    }
+
+    button, [role="button"], a {
+        cursor: pointer;
+    }
+
+    button:disabled, [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--op-primary-light);
+        outline-offset: 3px;
     }
 
     pre {
@@ -20,8 +61,15 @@
     }
 
     :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-[#1f1f1f] text-[#F67280];
+        @apply px-1 py-0.5 font-mono rounded;
+        background: var(--op-surface-2);
+        color: var(--op-primary-light);
         font-size: 0.9em;
+    }
+
+    ::selection {
+        background: #1D4ED8;
+        color: #FFFFFF;
     }
 }
 
@@ -36,15 +84,20 @@
         @apply my-6;
     }
 
-    .markdown > :first-child {
-        @apply mt-0;
-    }
-
-    .markdown > :last-child {
-        @apply mb-0;
-    }
+    .markdown > :first-child { @apply mt-0; }
+    .markdown > :last-child { @apply mb-0; }
 
     .btn:disabled {
         @apply text-neutral-400 bg-neutral-700;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
