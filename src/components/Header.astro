@@ -64,6 +64,17 @@ const navItems = [
                     gap: 10px;
                 "
             >
+                <button
+                    id="op-theme-toggle"
+                    class="op-theme-toggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                >
+                    <span id="op-theme-icon" aria-hidden="true">☾</span>
+                    <span id="op-theme-label">Dark mode</span>
+                </button>
+
                 <!-- AI -->
                 <a
                     href="/ai"
@@ -136,6 +147,16 @@ const navItems = [
                 <span class="op-mobile-menu-icon" aria-hidden="true">☰</span>
             </summary>
             <nav class="op-mobile-menu-panel" aria-label="Mobile navigation">
+                <button
+                    id="op-theme-toggle-mobile"
+                    class="op-theme-toggle-mobile"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                >
+                    <span id="op-theme-icon-mobile" aria-hidden="true">☾</span>
+                    <span id="op-theme-label-mobile">Dark mode</span>
+                </button>
                 {navItems.map((item) => (
                     <a href={item.href}>{item.linkText}</a>
                 ))}
@@ -152,6 +173,40 @@ const navItems = [
 
 <script>
     import { supabase } from '../lib/supabase';
+    // User-selected appearance is stored locally on this browser.
+    const themeButtons = [
+        document.getElementById('op-theme-toggle'),
+        document.getElementById('op-theme-toggle-mobile')
+    ].filter((button): button is HTMLButtonElement => button instanceof HTMLButtonElement);
+
+    const applyTheme = (theme: 'light' | 'dark') => {
+        document.documentElement.dataset.theme = theme;
+        try {
+            localStorage.setItem('oppvia-theme', theme);
+        } catch {
+            // Theme still applies for the current page if storage is unavailable.
+        }
+        const dark = theme === 'dark';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B1220' : '#FFFFFF');
+        themeButtons.forEach((button) => {
+            button.setAttribute('aria-pressed', String(dark));
+            button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            const icon = button.querySelector('[aria-hidden="true"]');
+            const label = button.querySelector('span:last-child');
+            if (icon) icon.textContent = dark ? '☀' : '☾';
+            if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+        });
+    };
+
+    const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyTheme(currentTheme);
+    themeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+        });
+    });
+
 
     const loggedOut =
         document.getElementById('header-logged-out');
