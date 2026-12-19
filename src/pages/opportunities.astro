@@ -21,23 +21,10 @@ const countries = [
 
 <Layout title="Opportunities — Oppvia">
 
-    <section class="py-12 sm:py-16">
+    <section class="op-opportunities-page py-12 sm:py-16">
 
         <!-- PAGE HEADER -->
         <div class="mb-10">
-
-            <div class="mb-4">
-                <span
-                    class="inline-flex items-center gap-2
-                    px-4 py-2 rounded-full
-                    bg-blue-500/10
-                    border border-blue-400/20
-                    text-blue-200
-                    text-sm font-semibold"
-                >
-                    Discover your next opportunity
-                </span>
-            </div>
 
             <h1
                 class="text-4xl sm:text-5xl
@@ -57,14 +44,7 @@ const countries = [
 
 
         <!-- SEARCH + FILTERS -->
-        <div
-            class="rounded-3xl
-            border border-white/10
-            bg-white/[0.04]
-            
-            p-5 sm:p-6
-            mb-10"
-        >
+        <div class="op-opportunity-filter-panel p-5 sm:p-6 mb-10">
 
             <!-- SEARCH -->
             <div class="flex flex-col lg:flex-row lg:items-end gap-4">
@@ -81,27 +61,11 @@ const countries = [
 
                     <div class="relative">
 
-                        <span
-                            class="absolute left-4 top-1/2
-                            -translate-y-1/2
-                            text-slate-400"
-                        >
-                            🔎
-                        </span>
-
                         <input
                             id="opportunity-search"
                             type="search"
                             placeholder="Search title, institution, discipline..."
-                            class="w-full rounded-xl
-                            bg-slate-950/80
-                            border border-white/10
-                            px-11 py-3.5
-                            text-white
-                            placeholder:text-slate-400
-                            focus:outline-none
-                            focus:ring-2
-                            focus:ring-blue-500/40"
+                            class="op-opportunity-control w-full rounded-xl px-4 py-3.5"
                         />
 
                     </div>
@@ -427,14 +391,7 @@ const countries = [
             {
                 opportunityList.map((opportunity) => (
                     <article
-                        class="opportunity-card
-                        rounded-2xl
-                        border border-white/10
-                        bg-white/[0.04]
-                        p-6
-                        transition
-                        hover:border-blue-400/30
-                        hover:bg-white/[0.06]"
+                        class="opportunity-card op-opportunity-card p-6"
                         data-id={opportunity.Id}
                         data-title={opportunity.Title ?? ''}
                         data-institution={opportunity.Institution ?? ''}
@@ -454,9 +411,7 @@ const countries = [
                             <div class="flex-1">
 
                                 <p
-                                    class="text-sm
-                                    text-blue-300
-                                    font-semibold mb-2"
+                                    class="op-opportunity-type text-sm font-semibold mb-2"
                                 >
                                     {opportunity.Opportunity_type ??
                                         'Opportunity'}
@@ -478,13 +433,7 @@ const countries = [
                                 opportunity.Verification_status ===
                                     'verified' && (
                                     <span
-                                        class="shrink-0
-                                        text-xs font-semibold
-                                        px-2.5 py-1
-                                        rounded-full
-                                        bg-emerald-500/10
-                                        border border-emerald-400/20
-                                        text-emerald-300"
+                                        class="op-opportunity-verified shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md"
                                     >
                                         ✓ Verified
                                     </span>
@@ -515,7 +464,6 @@ const countries = [
                                     class="text-slate-400
                                     text-sm mb-4"
                                 >
-                                    📍
                                     {opportunity.City
                                         ? `${opportunity.City}, `
                                         : ''}
@@ -534,13 +482,7 @@ const countries = [
                             {
                                 opportunity.Academic_level && (
                                     <span
-                                        class="text-xs
-                                        font-medium
-                                        px-2.5 py-1
-                                        rounded-lg
-                                        bg-blue-500/10
-                                        border border-blue-400/20
-                                        text-blue-300"
+                                        class="op-opportunity-tag text-xs font-medium px-2.5 py-1 rounded-md"
                                     >
                                         {opportunity.Academic_level}
                                     </span>
@@ -550,13 +492,7 @@ const countries = [
                             {
                                 opportunity.Discipline && (
                                     <span
-                                        class="text-xs
-                                        font-medium
-                                        px-2.5 py-1
-                                        rounded-lg
-                                        bg-blue-500/10
-                                        border border-blue-400/20
-                                        text-blue-300"
+                                        class="op-opportunity-tag text-xs font-medium px-2.5 py-1 rounded-md"
                                     >
                                         {opportunity.Discipline}
                                     </span>
@@ -566,13 +502,7 @@ const countries = [
                             {
                                 opportunity.Funding_type && (
                                     <span
-                                        class="text-xs
-                                        font-medium
-                                        px-2.5 py-1
-                                        rounded-lg
-                                        bg-cyan-500/10
-                                        border border-cyan-400/20
-                                        text-cyan-300"
+                                        class="op-opportunity-tag op-opportunity-tag-funding text-xs font-medium px-2.5 py-1 rounded-md"
                                     >
                                         {opportunity.Funding_type}
                                     </span>
@@ -589,9 +519,7 @@ const countries = [
                                     class="flex
                                     items-center
                                     justify-between
-                                    border-t
-                                    border-white/10
-                                    pt-4 mb-5"
+                                    op-opportunity-deadline pt-4 mb-5"
                                 >
 
                                     <span
@@ -670,7 +598,7 @@ const countries = [
                                     opportunity.Official_url ?? ''
                                 }
                             >
-                                📋 Track application
+                                Track application
                             </button>
 
                         </div>
@@ -689,10 +617,6 @@ const countries = [
                     id="empty-state"
                     class="hidden text-center py-20"
                 >
-                    <div class="text-5xl mb-5" aria-hidden="true">
-                        🔎
-                    </div>
-
                     <h2 class="text-2xl font-bold mb-3">
                         No opportunities found
                     </h2>
@@ -1082,7 +1006,7 @@ const countries = [
                 if (saved) {
 
                     htmlButton.textContent =
-                        '✓ Saved';
+                        'Saved';
 
                     htmlButton.classList.add(
                         'saved'
@@ -1091,7 +1015,7 @@ const countries = [
                 } else {
 
                     htmlButton.textContent =
-                        '☆ Save';
+                        'Save';
 
                     htmlButton.classList.remove(
                         'saved'
@@ -1353,7 +1277,7 @@ const countries = [
                 if (tracked) {
 
                     htmlButton.textContent =
-                        '✓ Tracked';
+                        'Tracked';
 
                     htmlButton.classList.add(
                         'tracked'
@@ -1362,7 +1286,7 @@ const countries = [
                 } else {
 
                     htmlButton.textContent =
-                        '📋 Track application';
+                        'Track application';
 
                     htmlButton.classList.remove(
                         'tracked'
