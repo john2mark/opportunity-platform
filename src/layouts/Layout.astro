@@ -45,7 +45,15 @@ const { title } = Astro.props;
             crossorigin
         />
 
-        <meta name="theme-color" content="#FFFFFF" />
+        <meta name="theme-color" content="#FFFFFF" id="op-theme-color" />
+        <script is:inline>
+            try {
+                const savedTheme = localStorage.getItem("oppvia-theme");
+                document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+            } catch {
+                document.documentElement.dataset.theme = "light";
+            }
+        </script>
 </head>
 
     <body>
