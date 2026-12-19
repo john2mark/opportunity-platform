@@ -30,12 +30,12 @@ const countries = [
                 <span
                     class="inline-flex items-center gap-2
                     px-4 py-2 rounded-full
-                    bg-purple-500/10
-                    border border-purple-400/20
-                    text-purple-200
+                    bg-blue-500/10
+                    border border-blue-400/20
+                    text-blue-200
                     text-sm font-semibold"
                 >
-                    ✨ Discover your next opportunity
+                    Discover your next opportunity
                 </span>
             </div>
 
@@ -61,7 +61,7 @@ const countries = [
             class="rounded-3xl
             border border-white/10
             bg-white/[0.04]
-            backdrop-blur-xl
+            
             p-5 sm:p-6
             mb-10"
         >
@@ -84,7 +84,7 @@ const countries = [
                         <span
                             class="absolute left-4 top-1/2
                             -translate-y-1/2
-                            text-slate-500"
+                            text-slate-400"
                         >
                             🔎
                         </span>
@@ -98,10 +98,10 @@ const countries = [
                             border border-white/10
                             px-11 py-3.5
                             text-white
-                            placeholder:text-slate-500
+                            placeholder:text-slate-400
                             focus:outline-none
                             focus:ring-2
-                            focus:ring-purple-500/40"
+                            focus:ring-blue-500/40"
                         />
 
                     </div>
@@ -149,7 +149,7 @@ const countries = [
                         text-white
                         focus:outline-none
                         focus:ring-2
-                        focus:ring-purple-500/40"
+                        focus:ring-blue-500/40"
                     >
                         <option value="">All types</option>
                         <option value="Scholarship">Scholarship</option>
@@ -188,7 +188,7 @@ const countries = [
                         text-white
                         focus:outline-none
                         focus:ring-2
-                        focus:ring-purple-500/40"
+                        focus:ring-blue-500/40"
                     >
                         <option value="">All levels</option>
                         <option value="Undergraduate">
@@ -229,7 +229,7 @@ const countries = [
                         text-white
                         focus:outline-none
                         focus:ring-2
-                        focus:ring-purple-500/40"
+                        focus:ring-blue-500/40"
                     >
                         <option value="">All disciplines</option>
                         <option value="Law">Law</option>
@@ -271,7 +271,7 @@ const countries = [
                         text-white
                         focus:outline-none
                         focus:ring-2
-                        focus:ring-purple-500/40"
+                        focus:ring-blue-500/40"
                     >
                         <option value="">All funding</option>
                         <option value="Fully Funded">
@@ -311,7 +311,7 @@ const countries = [
                         text-white
                         focus:outline-none
                         focus:ring-2
-                        focus:ring-purple-500/40"
+                        focus:ring-blue-500/40"
                     >
                         <option value="">All countries</option>
 
@@ -346,7 +346,7 @@ const countries = [
 
                 <span
                     id="filter-status"
-                    class="text-sm text-slate-500"
+                    class="text-sm text-slate-400"
                 >
                     Showing all published opportunities
                 </span>
@@ -371,7 +371,7 @@ const countries = [
 
                 <p
                     id="result-count"
-                    class="text-sm text-slate-500 mt-1"
+                    class="text-sm text-slate-400 mt-1"
                 >
                     {opportunityList.length}
                     {
@@ -383,7 +383,7 @@ const countries = [
 
             </div>
 
-            <div class="text-sm text-slate-500">
+            <div class="text-sm text-slate-400">
                 Sorted by deadline
             </div>
 
@@ -433,7 +433,7 @@ const countries = [
                         bg-white/[0.04]
                         p-6
                         transition
-                        hover:border-purple-400/30
+                        hover:border-blue-400/30
                         hover:bg-white/[0.06]"
                         data-id={opportunity.Id}
                         data-title={opportunity.Title ?? ''}
@@ -455,7 +455,7 @@ const countries = [
 
                                 <p
                                     class="text-sm
-                                    text-purple-300
+                                    text-blue-300
                                     font-semibold mb-2"
                                 >
                                     {opportunity.Opportunity_type ??
@@ -512,7 +512,7 @@ const countries = [
                             (opportunity.Country ||
                                 opportunity.City) && (
                                 <p
-                                    class="text-slate-500
+                                    class="text-slate-400
                                     text-sm mb-4"
                                 >
                                     📍
@@ -554,9 +554,9 @@ const countries = [
                                         font-medium
                                         px-2.5 py-1
                                         rounded-lg
-                                        bg-purple-500/10
-                                        border border-purple-400/20
-                                        text-purple-300"
+                                        bg-blue-500/10
+                                        border border-blue-400/20
+                                        text-blue-300"
                                     >
                                         {opportunity.Discipline}
                                     </span>
@@ -596,7 +596,7 @@ const countries = [
 
                                     <span
                                         class="text-sm
-                                        text-slate-500"
+                                        text-slate-400"
                                     >
                                         Deadline
                                     </span>
@@ -697,7 +697,7 @@ const countries = [
                         No opportunities found
                     </h2>
 
-                    <p class="text-slate-500 max-w-md mx-auto">
+                    <p class="text-slate-400 max-w-md mx-auto">
                         Try changing your search or clearing some filters.
                     </p>
                 </div>
