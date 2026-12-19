@@ -33,26 +33,26 @@
    --------------------------------------------------------- */
 
 :root {
-    color-scheme: dark;
+    color-scheme: light;
 
     /* Brand and surface colours */
-    --op-bg: #0B1220;
-    --op-bg-soft: #111C2E;
-    --op-surface: #172438;
-    --op-surface-2: #1C2B41;
-    --op-surface-3: #24354D;
+    --op-bg: #FFFFFF;
+    --op-bg-soft: #F8FAFC;
+    --op-surface: #FFFFFF;
+    --op-surface-2: #F1F5F9;
+    --op-surface-3: #E2E8F0;
 
     /* Text and interface contrast */
-    --op-text: #F4F7FC;
-    --op-text-soft: #D5DFEC;
-    --op-text-muted: #B2C0D2;
-    --op-border: #40516A;
-    --op-border-strong: #6682A6;
+    --op-text: #172033;
+    --op-text-soft: #334155;
+    --op-text-muted: #475569;
+    --op-border: #CBD5E1;
+    --op-border-strong: #94A3B8;
 
     /* One primary action colour */
     --op-primary: #2563EB;
-    --op-primary-light: #93C5FD;
-    --op-primary-dark: #1D4ED8;
+    --op-primary-light: #1D4ED8;
+    --op-primary-dark: #1E40AF;
     --op-blue: #2563EB;
     --op-cyan: #0EA5A4;
 
@@ -99,7 +99,7 @@ html {
     min-height: 100%;
     background: var(--op-bg) !important;
     color: var(--op-text) !important;
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 body {
@@ -407,7 +407,7 @@ a:not(.op-btn):not(.op-brand) {
 
     color: var(--op-text);
 
-    background: rgba(15, 23, 42, 0.9);
+    background: #FFFFFF;
 
     border: 1px solid var(--op-border);
 
@@ -443,7 +443,7 @@ a:not(.op-btn):not(.op-brand) {
 }
 
 .op-select option {
-    background: #172438;
+    background: var(--op-surface-2);
     color: #F4F7FC;
 }
 
@@ -475,7 +475,7 @@ a:not(.op-btn):not(.op-brand) {
 }
 
 .op-badge-primary {
-    color: #BFDBFE;
+    color: #1D4ED8;
 
     background: rgba(37, 99, 235, 0.12);
 
@@ -483,7 +483,7 @@ a:not(.op-btn):not(.op-brand) {
 }
 
 .op-badge-success {
-    color: #A7F3D0;
+    color: #047857;
 
     background: rgba(34, 197, 94, 0.10);
 
@@ -491,7 +491,7 @@ a:not(.op-btn):not(.op-brand) {
 }
 
 .op-badge-warning {
-    color: #FDE68A;
+    color: #92400E;
 
     background: rgba(245, 158, 11, 0.10);
 
@@ -499,7 +499,7 @@ a:not(.op-btn):not(.op-brand) {
 }
 
 .op-badge-danger {
-    color: #FECACA;
+    color: #B91C1C;
 
     background: rgba(239, 68, 68, 0.10);
 
@@ -681,7 +681,7 @@ a:not(.op-btn):not(.op-brand) {
 
     padding: 20px;
 
-    background: rgba(2, 6, 23, 0.78);
+    background: rgba(15, 23, 42, 0.38);
 
     backdrop-filter: blur(10px);
 }
@@ -697,7 +697,7 @@ a:not(.op-btn):not(.op-brand) {
 
     border: 1px solid var(--op-border);
 
-    background: #172438;
+    background: var(--op-surface-2);
 
     box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.45);
@@ -787,7 +787,7 @@ footer a:hover {
 }
 
 ::-webkit-scrollbar-track {
-    background: #0B1220;
+    background: var(--op-bg);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -931,3 +931,63 @@ footer a:hover {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Light theme surface and utility adjustments */
+.op-btn-secondary {
+    color: var(--op-text) !important;
+    background: #FFFFFF;
+    border-color: var(--op-border);
+}
+.op-btn-secondary:hover,
+.op-btn-outline:hover {
+    background: var(--op-surface-2);
+}
+.op-navbar,
+.op-footer,
+.op-home-hero,
+.op-home-bottom {
+    background: var(--op-bg);
+}
+.op-card,
+.op-surface,
+.op-auth-card,
+.opportunity-card {
+    background: #FFFFFF;
+}
+.op-card:hover,
+.opportunity-card:hover {
+    background: var(--op-surface-2);
+}
+.op-input,
+.op-select,
+.op-textarea {
+    color: var(--op-text);
+    background: #FFFFFF;
+}
+.op-overlay {
+    background: rgba(15, 23, 42, 0.38);
+}
+.op-modal {
+    color: var(--op-text);
+    background: #FFFFFF;
+}
+.op-navbar nav a,
+footer a {
+    color: var(--op-text-muted) !important;
+}
+.op-navbar nav a:hover,
+footer a:hover {
+    color: var(--op-text) !important;
+}
+/* Legacy utility colours used by a few existing page templates */
+.bg-slate-950,
+.bg-slate-950\/80,
+.bg-slate-900 { background-color: #FFFFFF !important; }
+.text-slate-300 { color: #334155 !important; }
+.text-slate-400 { color: #475569 !important; }
+.text-blue-200,
+.text-blue-300 { color: #1D4ED8 !important; }
+.bg-blue-500\/10 { background-color: #EFF6FF !important; }
+.border-blue-400\/20,
+.border-blue-400\/30 { border-color: #BFDBFE !important; }
