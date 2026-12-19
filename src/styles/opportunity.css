@@ -991,3 +991,229 @@ footer a:hover {
 .bg-blue-500\/10 { background-color: #EFF6FF !important; }
 .border-blue-400\/20,
 .border-blue-400\/30 { border-color: #BFDBFE !important; }
+
+
+/* ---------------------------------------------------------
+   USER-SELECTABLE DARK THEME
+   --------------------------------------------------------- */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --op-bg: #0B1220;
+    --op-bg-soft: #111C2E;
+    --op-surface: #142033;
+    --op-surface-2: #1B2B42;
+    --op-surface-3: #293B54;
+    --op-text: #F4F7FC;
+    --op-text-soft: #D5DFEC;
+    --op-text-muted: #B2C0D2;
+    --op-border: #35465D;
+    --op-border-strong: #52657E;
+    --op-primary: #3B82F6;
+    --op-primary-light: #60A5FA;
+    --op-primary-dark: #2563EB;
+    --op-blue: #60A5FA;
+    --op-cyan: #2DD4BF;
+    --op-success: #6EE7B7;
+    --op-warning: #FCD34D;
+    --op-danger: #FDA4AF;
+    --op-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+    --op-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] .op-app {
+    color-scheme: dark;
+    background: var(--op-bg) !important;
+    color: var(--op-text) !important;
+}
+
+html[data-theme="dark"] .op-navbar,
+html[data-theme="dark"] .op-footer,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .op-home-hero,
+html[data-theme="dark"] .op-home-bottom,
+html[data-theme="dark"] .op-hero {
+    background: var(--op-bg) !important;
+    color: var(--op-text);
+}
+
+html[data-theme="dark"] .op-card,
+html[data-theme="dark"] .op-surface,
+html[data-theme="dark"] .op-auth-card,
+html[data-theme="dark"] .opportunity-card,
+html[data-theme="dark"] .op-modal,
+html[data-theme="dark"] .op-ai-panel {
+    background: var(--op-surface) !important;
+    color: var(--op-text);
+    border-color: var(--op-border);
+}
+
+html[data-theme="dark"] .op-card:hover,
+html[data-theme="dark"] .opportunity-card:hover {
+    background: var(--op-surface-2) !important;
+}
+
+html[data-theme="dark"] .op-surface-soft,
+html[data-theme="dark"] .op-btn-secondary,
+html[data-theme="dark"] .op-btn-outline {
+    background: var(--op-surface-2) !important;
+    color: var(--op-text) !important;
+    border-color: var(--op-border);
+}
+
+html[data-theme="dark"] .op-input,
+html[data-theme="dark"] .op-select,
+html[data-theme="dark"] .op-textarea,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    color: var(--op-text) !important;
+    background: var(--op-surface-2) !important;
+    border-color: var(--op-border);
+}
+
+html[data-theme="dark"] .op-input::placeholder,
+html[data-theme="dark"] .op-textarea::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: var(--op-text-muted);
+}
+
+html[data-theme="dark"] .op-select option,
+html[data-theme="dark"] select option {
+    color: var(--op-text);
+    background: var(--op-surface);
+}
+
+html[data-theme="dark"] .op-navbar nav a,
+html[data-theme="dark"] .op-mobile-menu-panel a,
+html[data-theme="dark"] footer a {
+    color: var(--op-text-muted) !important;
+}
+
+html[data-theme="dark"] .op-navbar nav a:hover,
+html[data-theme="dark"] .op-mobile-menu-panel a:hover,
+html[data-theme="dark"] .op-mobile-menu-panel a:focus-visible {
+    color: var(--op-text) !important;
+    background: var(--op-surface-2);
+}
+
+html[data-theme="dark"] .op-mobile-menu summary,
+html[data-theme="dark"] .op-mobile-menu[open] .op-mobile-menu-panel {
+    color: var(--op-text);
+    background: var(--op-surface);
+    border-color: var(--op-border);
+}
+
+html[data-theme="dark"] .op-badge {
+    color: var(--op-text-soft);
+    background: var(--op-surface-2);
+    border-color: var(--op-border);
+}
+
+html[data-theme="dark"] .op-badge-primary {
+    color: #BFDBFE;
+    background: #1E3A5F;
+    border-color: #315782;
+}
+
+html[data-theme="dark"] .op-badge-success {
+    color: #A7F3D0;
+    background: #123B34;
+    border-color: #246454;
+}
+
+html[data-theme="dark"] .op-badge-warning {
+    color: #FDE68A;
+    background: #45351A;
+    border-color: #705522;
+}
+
+html[data-theme="dark"] .op-badge-danger {
+    color: #FECDD3;
+    background: #4A202B;
+    border-color: #753443;
+}
+
+html[data-theme="dark"] .op-table,
+html[data-theme="dark"] .op-table td,
+html[data-theme="dark"] .op-table th {
+    color: var(--op-text-soft);
+    border-color: var(--op-border);
+}
+
+html[data-theme="dark"] .op-table tr:hover td {
+    background: var(--op-surface-2);
+}
+
+html[data-theme="dark"] .op-overlay {
+    background: rgba(2, 6, 23, 0.72);
+}
+
+html[data-theme="dark"] .op-divider {
+    background: var(--op-border);
+}
+
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-gray-700 {
+    color: var(--op-text) !important;
+}
+
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400,
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-gray-400 {
+    color: var(--op-text-muted) !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-blue-50 {
+    background-color: var(--op-surface) !important;
+}
+
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-200 {
+    border-color: var(--op-border) !important;
+}
+
+.op-theme-toggle {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--op-border);
+    border-radius: 10px;
+    background: var(--op-surface);
+    color: var(--op-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.op-theme-toggle:hover {
+    background: var(--op-surface-2);
+}
+
+.op-theme-toggle:focus-visible {
+    outline: 2px solid var(--op-primary-light);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .op-theme-toggle { transition: none; }
+}
