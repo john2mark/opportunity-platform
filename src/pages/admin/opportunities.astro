@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 ---
 
 <Layout title="Manage Opportunities — Opportunity Platform">
-    <section class="py-16">
+    <section class="py-16 op-admin">
 
         <div class="mb-10">
             <p class="text-white/60 text-sm mb-2" id="admin-status">
@@ -1378,3 +1378,32 @@ import Layout from '../../layouts/Layout.astro';
     </script>
 
 </Layout>
+
+
+<style>
+    .op-admin .text-white,
+    .op-admin [class*="text-white/"] {
+        color: var(--op-text) !important;
+    }
+    .op-admin [class*="bg-white/"] {
+        background-color: #F8FAFC !important;
+    }
+    .op-admin [class*="border-white/"] {
+        border-color: #CBD5E1 !important;
+    }
+    .op-admin input,
+    .op-admin select,
+    .op-admin textarea {
+        color: var(--op-text) !important;
+        background: #FFFFFF !important;
+        border-color: #94A3B8 !important;
+    }
+    .op-admin input::placeholder,
+    .op-admin textarea::placeholder {
+        color: #64748B !important;
+    }
+    .op-admin .btn-primary,
+    .op-admin .btn-primary.text-white {
+        color: #FFFFFF !important;
+    }
+</style>
