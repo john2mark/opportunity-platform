@@ -328,14 +328,7 @@ import Layout from '../layouts/Layout.astro';
 
 
                     card.className =
-                        `saved-opportunity-card
-                        rounded-2xl
-                        border border-white/10
-                        bg-white/[0.04]
-                        p-6
-                        transition
-                        hover:border-blue-400/30
-                        hover:bg-white/[0.06]`;
+                        `saved-opportunity-card op-saved-card p-6`;
 
 
                     const verified =
@@ -343,13 +336,7 @@ import Layout from '../layouts/Layout.astro';
                         'verified'
                             ? `
                                 <span
-                                    class="shrink-0
-                                    text-xs font-semibold
-                                    px-2.5 py-1
-                                    rounded-full
-                                    bg-emerald-500/10
-                                    border border-emerald-400/20
-                                    text-emerald-300"
+                                    class="op-saved-verified shrink-0"
                                 >
                                     ✓ Verified
                                 </span>
@@ -362,11 +349,9 @@ import Layout from '../layouts/Layout.astro';
                         opportunity.City
                             ? `
                                 <p
-                                    class="text-slate-400
-                                    text-sm mb-4"
+                                    class="op-saved-location text-sm mb-4"
                                 >
-                                    📍
-                                    ${
+                                    Location: ${
                                         opportunity.City
                                             ? `${escapeHtml(opportunity.City)}, `
                                             : ''
@@ -385,13 +370,7 @@ import Layout from '../layouts/Layout.astro';
                         opportunity.Academic_level
                             ? `
                                 <span
-                                    class="text-xs
-                                    font-medium
-                                    px-2.5 py-1
-                                    rounded-lg
-                                    bg-blue-500/10
-                                    border border-blue-400/20
-                                    text-blue-300"
+                                    class="op-saved-tag op-saved-tag-primary"
                                 >
                                     ${escapeHtml(
                                         opportunity.Academic_level
@@ -405,13 +384,7 @@ import Layout from '../layouts/Layout.astro';
                         opportunity.Discipline
                             ? `
                                 <span
-                                    class="text-xs
-                                    font-medium
-                                    px-2.5 py-1
-                                    rounded-lg
-                                    bg-blue-500/10
-                                    border border-blue-400/20
-                                    text-blue-300"
+                                    class="op-saved-tag op-saved-tag-primary"
                                 >
                                     ${escapeHtml(
                                         opportunity.Discipline
@@ -425,13 +398,7 @@ import Layout from '../layouts/Layout.astro';
                         opportunity.Funding_type
                             ? `
                                 <span
-                                    class="text-xs
-                                    font-medium
-                                    px-2.5 py-1
-                                    rounded-lg
-                                    bg-cyan-500/10
-                                    border border-cyan-400/20
-                                    text-cyan-300"
+                                    class="op-saved-tag op-saved-tag-cyan"
                                 >
                                     ${escapeHtml(
                                         opportunity.Funding_type
@@ -448,22 +415,17 @@ import Layout from '../layouts/Layout.astro';
                                     class="flex
                                     items-center
                                     justify-between
-                                    border-t
-                                    border-white/10
-                                    pt-4 mb-5"
+                                    op-saved-deadline pt-4 mb-5"
                                 >
 
                                     <span
-                                        class="text-sm
-                                        text-slate-400"
+                                        class="op-saved-muted text-sm"
                                     >
                                         Deadline
                                     </span>
 
                                     <span
-                                        class="text-sm
-                                        font-semibold
-                                        text-slate-300"
+                                        class="op-saved-deadline-value text-sm font-semibold"
                                     >
                                         ${formatDeadline(
                                             opportunity.Deadline
@@ -505,9 +467,7 @@ import Layout from '../layouts/Layout.astro';
                             <div class="flex-1">
 
                                 <p
-                                    class="text-sm
-                                    text-blue-300
-                                    font-semibold mb-2"
+                                    class="op-saved-type text-sm font-semibold mb-2"
                                 >
                                     ${escapeHtml(
                                         opportunity.Opportunity_type ??
@@ -537,8 +497,7 @@ import Layout from '../layouts/Layout.astro';
                             opportunity.Institution
                                 ? `
                                     <p
-                                        class="text-slate-300
-                                        font-medium mb-3"
+                                        class="op-saved-institution font-medium mb-3"
                                     >
                                         ${escapeHtml(
                                             opportunity.Institution
