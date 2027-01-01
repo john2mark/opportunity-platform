@@ -529,8 +529,10 @@ const countries = [
                                         href={opportunity.Official_url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="op-btn
-                                        op-btn-primary"
+                                        class="op-btn op-btn-primary opportunity-outbound-link"
+                                        data-opportunity-id={opportunity.Id}
+                                        data-opportunity-deadline={opportunity.Deadline ?? ''}
+                                        data-application-url={opportunity.Official_url}
                                         style="text-decoration:none;"
                                     >
                                         View opportunity →
@@ -1224,6 +1226,78 @@ const countries = [
             }
         );
 
+
+        /* =====================================================
+           RECORD EXTERNAL APPLICATION-PAGE VISITS
+        ===================================================== */
+
+        const outboundLinks = Array.from(
+            document.querySelectorAll('.opportunity-outbound-link')
+        );
+
+        const recordInterestBeforeVisit = async (link: Element) => {
+            const anchor = link as HTMLAnchorElement;
+            const opportunityId = anchor.dataset.opportunityId;
+            if (!opportunityId) return;
+
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                window.location.href = '/login';
+                return;
+            }
+
+            const { data: existing, error: lookupError } = await supabase
+                .from('applications')
+                .select('id')
+                .eq('user_id', user.id)
+                .eq('opportunity_id', opportunityId)
+                .maybeSingle();
+
+            if (lookupError) {
+                console.error('Could not check application tracker:', lookupError);
+                alert('Oppvia could not update your tracker. Please try again.');
+                return;
+            }
+
+            if (!existing) {
+                const { error: insertError } = await supabase
+                    .from('applications')
+                    .insert({
+                        user_id: user.id,
+                        opportunity_id: opportunityId,
+                        status: 'Interested',
+                        applied_at: null,
+                        deadline_at_application: anchor.dataset.opportunityDeadline || null,
+                        application_url: anchor.dataset.applicationUrl || anchor.href,
+                        notes: null,
+                        outcome: null,
+                        outcome_date: null
+                    });
+
+                if (insertError && insertError.code !== '23505') {
+                    console.error('Could not add opportunity to tracker:', insertError);
+                    alert('Oppvia could not add this opportunity to your tracker. Please try again.');
+                    return;
+                }
+            }
+            // The original anchor opens the external page in a separate tab.
+        };
+
+        outboundLinks.forEach((link) => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const anchor = link as HTMLAnchorElement;
+                const destination = anchor.href;
+                const newTab = window.open('about:blank', '_blank');
+                void recordInterestBeforeVisit(link).then(() => {
+                    if (newTab) newTab.location.href = destination;
+                    else window.location.href = destination;
+                }).catch((error) => {
+                    console.error('Unable to prepare opportunity visit:', error);
+                    if (newTab) newTab.close();
+                });
+            });
+        });
 
         /* =====================================================
            TRACKED APPLICATION STATE
