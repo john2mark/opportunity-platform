@@ -75,6 +75,13 @@ const navItems = [
                     <span id="op-theme-label">Dark mode</span>
                 </button>
 
+                <!-- Application activity notifications -->
+                <a id="application-notifications" class="op-notification-link" href="/applications?attention=1" aria-label="Application notifications" style="display:none;">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+                    <span>Applications</span>
+                    <span id="application-notification-count" class="op-notification-count" hidden>0</span>
+                </a>
+
                 <!-- AI -->
                 <a
                     href="/ai"
@@ -157,6 +164,10 @@ const navItems = [
                     <span id="op-theme-icon-mobile" aria-hidden="true">☾</span>
                     <span id="op-theme-label-mobile">Dark mode</span>
                 </button>
+                <a id="mobile-application-notifications" class="op-mobile-notification-link" href="/applications?attention=1" style="display:none;">
+                    <span>Application updates</span>
+                    <span id="mobile-application-notification-count" class="op-notification-count" hidden>0</span>
+                </a>
                 {navItems.map((item) => (
                     <a href={item.href}>{item.linkText}</a>
                 ))}
@@ -225,6 +236,43 @@ const navItems = [
     const mobileSaved = document.getElementById('mobile-saved');
     const mobileApplications = document.getElementById('mobile-applications');
     const mobileSignOut = document.getElementById('mobile-sign-out');
+    const applicationNotifications = document.getElementById('application-notifications');
+    const mobileApplicationNotifications = document.getElementById('mobile-application-notifications');
+    const notificationCounts = [
+        document.getElementById('application-notification-count'),
+        document.getElementById('mobile-application-notification-count')
+    ];
+
+    const refreshApplicationNotifications = async (user: any) => {
+        if (!user) {
+            if (applicationNotifications) (applicationNotifications as HTMLElement).style.display = 'none';
+            if (mobileApplicationNotifications) (mobileApplicationNotifications as HTMLElement).style.display = 'none';
+            notificationCounts.forEach((node) => { if (node) { node.textContent = '0'; (node as HTMLElement).hidden = true; } });
+            return;
+        }
+
+        if (applicationNotifications) (applicationNotifications as HTMLElement).style.display = 'inline-flex';
+        if (mobileApplicationNotifications) (mobileApplicationNotifications as HTMLElement).style.display = 'flex';
+
+        const { count, error } = await supabase
+            .from('applications')
+            .select('id', { count: 'exact', head: true })
+            .eq('user_id', user.id)
+            .in('status', ['Interested', 'In progress']);
+
+        if (error) {
+            console.error('Could not load application notification count:', error);
+            return;
+        }
+
+        notificationCounts.forEach((node) => {
+            if (!node) return;
+            node.textContent = String(count ?? 0);
+            (node as HTMLElement).hidden = !count;
+        });
+        const label = count ? `Application notifications. ${count} need your attention.` : 'Application tracker';
+        applicationNotifications?.setAttribute('aria-label', label);
+    };
 
     const updateHeader = (user: any) => {
         if (user) {
@@ -278,6 +326,7 @@ const navItems = [
     // Keep the header synchronized with Supabase authentication.
     supabase.auth.onAuthStateChange((_event, session) => {
         updateHeader(session?.user ?? null);
+        void refreshApplicationNotifications(session?.user ?? null);
     });
 
     // Sign out.
