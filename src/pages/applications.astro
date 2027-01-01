@@ -374,7 +374,7 @@ import Layout from '../layouts/Layout.astro';
 
             const date =
                 new Date(
-                    `${dateValue}T00:00:00`
+                    `${String(dateValue).slice(0, 10)}T00:00:00`
                 );
 
             if (Number.isNaN(date.getTime())) {
