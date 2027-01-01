@@ -1525,3 +1525,43 @@ html[data-theme="dark"] .op-dashboard .op-dashboard-item-title:hover {
     }
 }
 
+/* Application tracker controls */
+.op-application-controls {
+    align-items: center;
+}
+
+.op-application-status-control {
+    display: inline-flex;
+    min-width: 180px;
+}
+
+.op-application-status {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 36px 9px 12px;
+    border: 1px solid var(--op-border-strong);
+    border-radius: 10px;
+    background: var(--op-surface-2);
+    color: var(--op-text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.op-application-status:focus-visible,
+.op-application-controls button:focus-visible {
+    outline: 2px solid var(--op-primary-light);
+    outline-offset: 3px;
+}
+
+.op-application-status:disabled,
+.op-application-controls button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+    .op-application-status-control {
+        width: 100%;
+    }
+}
+
