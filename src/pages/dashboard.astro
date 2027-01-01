@@ -3,40 +3,40 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Dashboard — Oppvia">
-    <section class="py-12 sm:py-16" aria-labelledby="dashboard-title">
+    <section class="op-dashboard py-12 sm:py-16" aria-labelledby="dashboard-title">
         <div id="dashboard-loading" class="py-20 text-center" role="status" aria-live="polite">
-            <p class="text-white/70">Preparing your workspace…</p>
+            <p class="op-dashboard-muted">Preparing your workspace…</p>
         </div>
 
         <div id="dashboard-error" class="hidden py-12 text-center" role="alert">
             <h1 class="text-2xl font-bold mb-3">We couldn’t load your workspace</h1>
-            <p class="text-white/70 mb-6">Your account is signed in, but we couldn’t retrieve your activity. Please try again.</p>
+            <p class="op-dashboard-muted mb-6">Your account is signed in, but we couldn’t retrieve your activity. Please try again.</p>
             <button id="retry-dashboard" type="button" class="op-btn op-btn-primary">Try again</button>
         </div>
 
         <div id="dashboard-content" class="hidden">
             <header class="mb-10">
-                <p class="text-white/70 mb-2" id="welcome-message">Welcome back.</p>
+                <p class="op-dashboard-muted mb-2" id="welcome-message">Welcome back.</p>
                 <h1 id="dashboard-title" class="text-4xl sm:text-5xl font-semibold tracking-tight">Your opportunity workspace</h1>
-                <p class="text-white/70 mt-4 max-w-2xl">Keep track of the opportunities that interest you and the applications that need your attention.</p>
+                <p class="op-dashboard-muted mt-4 max-w-2xl">Keep track of the opportunities that interest you and the applications that need your attention.</p>
             </header>
 
             <section aria-label="Your activity" class="mb-12">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <article class="op-card">
-                        <p class="text-sm text-white/70 mb-3">Saved opportunities</p>
+                        <p class="text-sm op-dashboard-muted mb-3">Saved opportunities</p>
                         <p id="saved-total" class="text-3xl font-semibold tabular-nums">—</p>
                         <a href="/saved" class="inline-flex mt-4 text-sm font-semibold text-blue-300 hover:text-white">View saved opportunities →</a>
                     </article>
                     <article class="op-card">
-                        <p class="text-sm text-white/70 mb-3">Applications tracked</p>
+                        <p class="text-sm op-dashboard-muted mb-3">Applications tracked</p>
                         <p id="applications-total" class="text-3xl font-semibold tabular-nums">—</p>
                         <a href="/applications" class="inline-flex mt-4 text-sm font-semibold text-blue-300 hover:text-white">View applications →</a>
                     </article>
                     <article class="op-card">
-                        <p class="text-sm text-white/70 mb-3">Upcoming deadlines</p>
+                        <p class="text-sm op-dashboard-muted mb-3">Upcoming deadlines</p>
                         <p id="deadlines-total" class="text-3xl font-semibold tabular-nums">—</p>
-                        <p class="text-sm text-white/60 mt-4">Across your saved opportunities and tracked applications</p>
+                        <p class="text-sm op-dashboard-muted mt-4">Across your saved opportunities and tracked applications</p>
                     </article>
                 </div>
             </section>
@@ -48,7 +48,7 @@ import Layout from '../layouts/Layout.astro';
                         <a href="/saved" class="text-sm text-blue-300 hover:text-white">See all</a>
                     </div>
                     <div id="recent-saved" class="op-surface-soft p-5" aria-live="polite">
-                        <p class="text-white/60 text-sm">Loading saved opportunities…</p>
+                        <p class="op-dashboard-muted text-sm">Loading saved opportunities…</p>
                     </div>
                 </div>
                 <div>
@@ -57,7 +57,7 @@ import Layout from '../layouts/Layout.astro';
                         <a href="/applications" class="text-sm text-blue-300 hover:text-white">Manage applications</a>
                     </div>
                     <div id="recent-applications" class="op-surface-soft p-5" aria-live="polite">
-                        <p class="text-white/60 text-sm">Loading applications…</p>
+                        <p class="op-dashboard-muted text-sm">Loading applications…</p>
                     </div>
                 </div>
             </section>
@@ -65,7 +65,7 @@ import Layout from '../layouts/Layout.astro';
             <section class="op-surface-soft p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
                 <div>
                     <h2 class="text-xl font-semibold mb-2">Find your next opportunity</h2>
-                    <p class="text-white/70">Explore scholarships, fellowships, research roles, internships and grants.</p>
+                    <p class="op-dashboard-muted">Explore scholarships, fellowships, research roles, internships and grants.</p>
                 </div>
                 <a href="/opportunities" class="op-btn op-btn-primary shrink-0">Explore opportunities</a>
             </section>
@@ -111,19 +111,19 @@ import Layout from '../layouts/Layout.astro';
 
             if (!items.length) {
                 target.innerHTML = kind === 'saved'
-                    ? '<p class="text-white/70 text-sm">No saved opportunities yet. Browse opportunities and save the ones you want to revisit.</p><a class="inline-flex mt-4 text-sm font-semibold text-blue-300" href="/opportunities">Explore opportunities →</a>'
-                    : '<p class="text-white/70 text-sm">You haven’t added any applications yet. Start tracking an opportunity when you apply.</p><a class="inline-flex mt-4 text-sm font-semibold text-blue-300" href="/applications">Go to applications →</a>';
+                    ? '<p class="op-dashboard-muted text-sm">No saved opportunities yet. Browse opportunities and save the ones you want to revisit.</p><a class="inline-flex mt-4 text-sm font-semibold text-blue-300" href="/opportunities">Explore opportunities →</a>'
+                    : '<p class="op-dashboard-muted text-sm">You haven’t added any applications yet. Start tracking an opportunity when you apply.</p><a class="inline-flex mt-4 text-sm font-semibold text-blue-300" href="/applications">Go to applications →</a>';
                 return;
             }
 
             target.innerHTML = items.slice(0, 4).map((item) => {
                 const opportunity = Array.isArray(item.Opportunities) ? item.Opportunities[0] : item.Opportunities;
                 const title = opportunity?.Title || 'Untitled opportunity';
-                const status = item.status ? `<span class="text-xs text-white/70">${escapeHtml(item.status.replaceAll('_', ' '))}</span>` : '';
+                const status = item.status ? `<span class="text-xs op-dashboard-muted">${escapeHtml(item.status.replaceAll('_', ' '))}</span>` : '';
                 const deadline = item.deadline_at_application || opportunity?.Deadline;
-                return `<article class="py-3 border-b border-white/10 last:border-0">
-                    <a class="font-medium text-white hover:text-blue-300" href="${kind === 'saved' ? '/saved' : '/applications'}">${escapeHtml(title)}</a>
-                    <div class="flex flex-wrap justify-between gap-2 mt-2 text-sm text-white/60">
+                return `<article class="py-3 op-dashboard-item">
+                    <a class="font-medium op-dashboard-item-title" href="${kind === 'saved' ? '/saved' : '/applications'}">${escapeHtml(title)}</a>
+                    <div class="flex flex-wrap justify-between gap-2 mt-2 text-sm op-dashboard-muted">
                         <span>${kind === 'saved' ? 'Saved' : status}</span>
                         <span>${deadline ? `Deadline: ${formatDate(deadline)}` : 'No deadline recorded'}</span>
                     </div>
