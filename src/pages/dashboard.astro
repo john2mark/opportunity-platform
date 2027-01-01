@@ -21,6 +21,16 @@ import Layout from '../layouts/Layout.astro';
                 <p class="op-dashboard-muted mt-4 max-w-2xl">Keep track of the opportunities that interest you and the applications that need your attention.</p>
             </header>
 
+            <section id="dashboard-weekly-reminders" class="op-weekly-reminders hidden mb-10" aria-labelledby="dashboard-weekly-reminder-title">
+                <div class="op-weekly-reminders-heading">
+                    <div>
+                        <h2 id="dashboard-weekly-reminder-title">Time for an application check-in</h2>
+                        <p>These applications were marked Applied at least seven days ago. Check whether you have received an update.</p>
+                    </div>
+                </div>
+                <div id="dashboard-weekly-reminder-list" class="op-weekly-reminder-list" aria-live="polite"></div>
+            </section>
+
             <section aria-label="Your activity" class="mb-12">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <article class="op-card">
@@ -78,6 +88,7 @@ import Layout from '../layouts/Layout.astro';
 
     <script>
         import { supabase } from '../lib/supabase';
+        import { getDueApplicationReminders, snoozeApplicationReminder } from '../lib/application-reminders';
 
         const loading = document.getElementById('dashboard-loading');
         const dashboard = document.getElementById('dashboard-content');
@@ -85,6 +96,48 @@ import Layout from '../layouts/Layout.astro';
         const retryButton = document.getElementById('retry-dashboard');
         const signOutButton = document.getElementById('sign-out') as HTMLButtonElement | null;
         let redirecting = false;
+        let currentUserId = '';
+
+        const reminderPanel = document.getElementById('dashboard-weekly-reminders');
+        const reminderList = document.getElementById('dashboard-weekly-reminder-list');
+
+        const renderWeeklyReminders = (applications: any[], userId: string) => {
+            const reminders = getDueApplicationReminders(applications, userId);
+            if (!reminderPanel || !reminderList) return;
+
+            reminderPanel.classList.toggle('hidden', reminders.length === 0);
+            reminderList.innerHTML = reminders.map((reminder) => `
+                <article class="op-weekly-reminder-item">
+                    <div>
+                        <h3>${escapeHtml(reminder.title)}</h3>
+                        <p>Submitted ${formatDate(reminder.appliedAt)}</p>
+                    </div>
+                    <div class="op-weekly-reminder-actions">
+                        <a href="/applications#application-${escapeHtml(reminder.id)}">Review application</a>
+                        <button type="button" class="op-remind-next-week" data-application-id="${escapeHtml(reminder.id)}">Remind me next week</button>
+                    </div>
+                </article>
+            `).join('');
+        };
+
+        reminderList?.addEventListener('click', (event) => {
+            const button = (event.target as HTMLElement).closest('.op-remind-next-week') as HTMLButtonElement | null;
+            if (!button || !currentUserId) return;
+            const applicationId = button.dataset.applicationId;
+            if (!applicationId) return;
+            if (!snoozeApplicationReminder(currentUserId, applicationId)) {
+                button.textContent = 'Storage unavailable';
+                button.disabled = true;
+                return;
+            }
+            button.textContent = 'Reminded next week';
+            button.disabled = true;
+            button.closest('.op-weekly-reminder-item')?.classList.add('is-snoozed');
+            window.setTimeout(() => {
+                button.closest('.op-weekly-reminder-item')?.remove();
+                if (reminderList && !reminderList.children.length) reminderPanel?.classList.add('hidden');
+            }, 500);
+        });
 
         const escapeHtml = (value: unknown) => String(value ?? '')
             .replaceAll('&', '&amp;')
@@ -153,13 +206,14 @@ import Layout from '../layouts/Layout.astro';
             if (welcome) welcome.textContent = `Welcome back, ${displayName}.`;
 
             const userId = session.user.id;
+            currentUserId = userId;
             const [savedResult, applicationsResult] = await Promise.all([
                 supabase.from('saved_opportunities')
                     .select('id, saved_at, Opportunities ( Id, Title, Deadline )')
                     .eq('user_id', userId)
                     .order('saved_at', { ascending: false }),
                 supabase.from('applications')
-                    .select('id, status, created_at, deadline_at_application, Opportunities ( Id, Title, Deadline )')
+                    .select('id, status, applied_at, created_at, deadline_at_application, Opportunities ( Id, Title, Deadline )')
                     .eq('user_id', userId)
                     .order('created_at', { ascending: false })
             ]);
@@ -196,6 +250,7 @@ import Layout from '../layouts/Layout.astro';
 
             renderList('recent-saved', saved, 'saved');
             renderList('recent-applications', applications, 'application');
+            renderWeeklyReminders(applications, userId);
 
             loading?.classList.add('hidden');
             dashboard?.classList.remove('hidden');
