@@ -722,6 +722,19 @@ import Layout from '../layouts/Layout.astro';
 
                                 </div>
 
+                                    <div class="op-application-controls mt-5 flex flex-wrap items-center gap-3">
+                                        ${
+                                            !['applied', 'submitted', 'under review', 'interview', 'accepted', 'rejected'].includes(statusLower)
+                                                ? `<button type="button" class="op-btn op-btn-primary confirm-submission" data-application-id="${escapeHtml(application.id)}">Confirm submitted</button>`
+                                                : ''
+                                        }
+                                        <label class="op-application-status-control">
+                                            <span class="sr-only">Update application status</span>
+                                            <select class="op-application-status" data-application-id="${escapeHtml(application.id)}" aria-label="Update application status">
+                                                ${['Interested', 'In progress', 'Applied', 'Under review', 'Interview', 'Accepted', 'Rejected'].map((value) => `<option value="${value}" ${status === value ? 'selected' : ''}>${value}</option>`).join('')}
+                                            </select>
+                                        </label>
+                                    </div>
 
                                 <!-- DEADLINE -->
                                 ${
@@ -1053,6 +1066,43 @@ import Layout from '../layouts/Layout.astro';
         }
 
 
+        applicationList?.addEventListener('click', async (event) => {
+            const button = (event.target as HTMLElement).closest('.confirm-submission') as HTMLButtonElement | null;
+            if (!button) return;
+            const id = button.dataset.applicationId;
+            if (!id) return;
+            button.disabled = true;
+            button.textContent = 'Updating…';
+            const { error } = await supabase.from('applications').update({
+                status: 'Applied',
+                applied_at: new Date().toISOString()
+            }).eq('id', id);
+            if (error) {
+                console.error('Unable to confirm application submission:', error);
+                alert('Oppvia could not update this application. Please try again.');
+                button.disabled = false;
+                button.textContent = 'Confirm submitted';
+                return;
+            }
+            await loadApplications();
+        });
+
+        applicationList?.addEventListener('change', async (event) => {
+            const select = (event.target as HTMLElement).closest('.op-application-status') as HTMLSelectElement | null;
+            if (!select) return;
+            const id = select.dataset.applicationId;
+            if (!id) return;
+            const nextStatus = select.value;
+            select.disabled = true;
+            const update: { status: string; applied_at?: string } = { status: nextStatus };
+            if (nextStatus === 'Applied') update.applied_at = new Date().toISOString();
+            const { error } = await supabase.from('applications').update(update).eq('id', id);
+            if (error) {
+                console.error('Unable to update application status:', error);
+                alert('Oppvia could not update this status. Please try again.');
+            }
+            await loadApplications();
+        });
         /*
          * Initial load
          */
