@@ -1235,14 +1235,14 @@ const countries = [
             document.querySelectorAll('.opportunity-outbound-link')
         );
 
-        const recordInterestBeforeVisit = async (link: Element) => {
+        const recordInterestBeforeVisit = async (link: Element): Promise<boolean> => {
             const anchor = link as HTMLAnchorElement;
             const opportunityId = anchor.dataset.opportunityId;
-            if (!opportunityId) return;
+            if (!opportunityId) return false;
 
             const { data: { user } } = await supabase.auth.getUser();
             // Keep outbound links usable for visitors who are not signed in.
-            if (!user) return;
+            if (!user) return true;
 
             const { data: existing, error: lookupError } = await supabase
                 .from('applications')
@@ -1253,9 +1253,9 @@ const countries = [
 
             if (lookupError) {
                 console.error('Could not check application tracker:', lookupError);
-                return;
+                return false;
             }
-            if (existing) return;
+            if (existing) return true;
 
             const { data: cycles, error: cycleError } = await supabase
                 .from('Application_cycles')
@@ -1265,7 +1265,7 @@ const countries = [
 
             if (cycleError) {
                 console.error('Could not load application cycle:', cycleError);
-                return;
+                return false;
             }
 
             let cycle = cycles?.[0] ?? null;
@@ -1285,7 +1285,7 @@ const countries = [
 
                 if (createCycleError) {
                     console.error('Could not create application cycle:', createCycleError);
-                    return;
+                    return false;
                 }
                 cycle = newCycle;
             }
@@ -1307,13 +1307,76 @@ const countries = [
 
             if (insertError && insertError.code !== '23505') {
                 console.error('Could not add opportunity to tracker:', insertError);
+                return false;
             }
+            return true;
+        };
+
+        const showReturnNotice = () => {
+            let pending: { title?: string } | null = null;
+            try {
+                const raw = sessionStorage.getItem('oppvia-return-notice');
+                if (raw) pending = JSON.parse(raw);
+            } catch {
+                return;
+            }
+            if (!pending) return;
+            sessionStorage.removeItem('oppvia-return-notice');
+
+            const notice = document.createElement('aside');
+            notice.className = 'op-return-notice';
+            notice.setAttribute('role', 'status');
+            notice.setAttribute('aria-live', 'polite');
+            const heading = document.createElement('h2');
+            heading.className = 'font-semibold mb-2';
+            heading.textContent = 'Back from the opportunity?';
+            const message = document.createElement('p');
+            message.className = 'text-sm mb-3';
+            message.textContent = `Did you submit your application for ${pending.title || 'this opportunity'}? Oppvia can track your progress when you update its status.`;
+            const actions = document.createElement('div');
+            actions.className = 'flex flex-wrap items-center gap-3';
+            const link = document.createElement('a');
+            link.href = '/applications';
+            link.textContent = 'Update application';
+            const dismiss = document.createElement('button');
+            dismiss.type = 'button';
+            dismiss.textContent = 'Not now';
+            dismiss.setAttribute('aria-label', 'Dismiss application reminder');
+            dismiss.addEventListener('click', () => notice.remove());
+            actions.append(link, dismiss);
+            notice.append(heading, message, actions);
+            document.body.append(notice);
         };
 
         outboundLinks.forEach((link) => {
-            link.addEventListener('click', () => {
-                void recordInterestBeforeVisit(link);
+            link.addEventListener('click', (event) => {
+                const anchor = link as HTMLAnchorElement;
+                // Open synchronously to avoid popup blockers while recording the click.
+                const destination = window.open('about:blank', '_blank');
+                if (!destination) return; // Preserve the browser's normal link behaviour.
+                event.preventDefault();
+                const title = anchor.closest('.opportunity-card')?.querySelector('h2, h3')?.textContent?.trim() || 'this opportunity';
+                void recordInterestBeforeVisit(link).then((recorded) => {
+                    if (!recorded) {
+                        destination.close();
+                        return;
+                    }
+                    try {
+                        sessionStorage.setItem('oppvia-return-notice', JSON.stringify({ title }));
+                    } catch {
+                        // External navigation still works when session storage is unavailable.
+                    }
+                    destination.location.href = anchor.href;
+                }).catch((error) => {
+                    console.error('Unable to prepare application tracking:', error);
+                    destination.close();
+                });
             });
+        });
+
+        window.addEventListener('focus', showReturnNotice);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') showReturnNotice();
         });
 
         /* =====================================================
