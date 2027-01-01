@@ -1241,7 +1241,7 @@ const countries = [
             if (!opportunityId) return;
 
             const { data: { user } } = await supabase.auth.getUser();
-            // External opportunity links must remain usable for signed-out visitors.
+            // Keep outbound links usable for visitors who are not signed in.
             if (!user) return;
 
             const { data: existing, error: lookupError } = await supabase
@@ -1255,25 +1255,58 @@ const countries = [
                 console.error('Could not check application tracker:', lookupError);
                 return;
             }
+            if (existing) return;
 
-            if (!existing) {
-                const { error: insertError } = await supabase
-                    .from('applications')
+            const { data: cycles, error: cycleError } = await supabase
+                .from('Application_cycles')
+                .select('id, Cycle_name, Application_open_date, Application_deadline, Status, Application_url')
+                .eq('Opportunity_id', opportunityId)
+                .order('Application_deadline', { ascending: true });
+
+            if (cycleError) {
+                console.error('Could not load application cycle:', cycleError);
+                return;
+            }
+
+            let cycle = cycles?.[0] ?? null;
+            if (!cycle) {
+                const { data: newCycle, error: createCycleError } = await supabase
+                    .from('Application_cycles')
                     .insert({
-                        user_id: user.id,
-                        opportunity_id: opportunityId,
-                        status: 'Interested',
-                        applied_at: null,
-                        deadline_at_application: anchor.dataset.opportunityDeadline || null,
-                        application_url: anchor.dataset.applicationUrl || anchor.href,
-                        notes: null,
-                        outcome: null,
-                        outcome_date: null
-                    });
+                        Opportunity_id: opportunityId,
+                        Cycle_name: 'Current Application Cycle',
+                        Application_open_date: null,
+                        Application_deadline: anchor.dataset.opportunityDeadline || null,
+                        Status: 'Open',
+                        Application_url: anchor.dataset.applicationUrl || anchor.href
+                    })
+                    .select('id, Cycle_name, Application_open_date, Application_deadline, Status, Application_url')
+                    .single();
 
-                if (insertError && insertError.code !== '23505') {
-                    console.error('Could not add opportunity to tracker:', insertError);
+                if (createCycleError) {
+                    console.error('Could not create application cycle:', createCycleError);
+                    return;
                 }
+                cycle = newCycle;
+            }
+
+            const { error: insertError } = await supabase
+                .from('applications')
+                .insert({
+                    user_id: user.id,
+                    opportunity_id: opportunityId,
+                    application_cycle_id: cycle.id,
+                    status: 'Interested',
+                    applied_at: null,
+                    deadline_at_application: cycle.Application_deadline || anchor.dataset.opportunityDeadline || null,
+                    application_url: cycle.Application_url || anchor.dataset.applicationUrl || anchor.href,
+                    notes: null,
+                    outcome: null,
+                    outcome_date: null
+                });
+
+            if (insertError && insertError.code !== '23505') {
+                console.error('Could not add opportunity to tracker:', insertError);
             }
         };
 
