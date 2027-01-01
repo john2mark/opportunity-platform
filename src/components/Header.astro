@@ -322,6 +322,13 @@ const navItems = [
     } = await supabase.auth.getSession();
 
     updateHeader(session?.user ?? null);
+    void refreshApplicationNotifications(session?.user ?? null);
+
+    // Refresh counts when a user returns from another tab or external application site.
+    window.addEventListener('focus', async () => {
+        const { data: { user } } = await supabase.auth.getUser();
+        void refreshApplicationNotifications(user ?? null);
+    });
 
     // Keep the header synchronized with Supabase authentication.
     supabase.auth.onAuthStateChange((_event, session) => {
