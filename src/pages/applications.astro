@@ -168,6 +168,16 @@ import Layout from '../layouts/Layout.astro';
             </div>
 
 
+            <section id="weekly-reminder-panel" class="op-weekly-reminders hidden" aria-labelledby="weekly-reminder-title">
+                <div class="op-weekly-reminders-heading">
+                    <div>
+                        <h2 id="weekly-reminder-title">Time for an application check-in</h2>
+                        <p>These applications were marked Applied at least seven days ago. Check whether you have received an update.</p>
+                    </div>
+                </div>
+                <div id="weekly-reminder-list" class="op-weekly-reminder-list" aria-live="polite"></div>
+            </section>
+
             <!-- APPLICATION LIST -->
             <div
                 id="application-list"
@@ -230,6 +240,7 @@ import Layout from '../layouts/Layout.astro';
     <script>
 
         import { supabase } from '../lib/supabase';
+        import { getDueApplicationReminders, snoozeApplicationReminder } from '../lib/application-reminders';
 
 
         const loadingState =
@@ -278,6 +289,56 @@ import Layout from '../layouts/Layout.astro';
             document.getElementById(
                 'empty-state'
             );
+
+        const weeklyReminderPanel = document.getElementById('weekly-reminder-panel');
+        const weeklyReminderList = document.getElementById('weekly-reminder-list');
+
+        function renderWeeklyReminders(applications, userId) {
+            const reminders = getDueApplicationReminders(applications, userId);
+            if (!weeklyReminderPanel || !weeklyReminderList) return;
+
+            weeklyReminderPanel.classList.toggle('hidden', reminders.length === 0);
+            weeklyReminderList.innerHTML = reminders.map((reminder) => {
+                const submittedDate = formatDate(reminder.appliedAt);
+                return `
+                    <article class="op-weekly-reminder-item">
+                        <div>
+                            <h3>${escapeHtml(reminder.title)}</h3>
+                            <p>Submitted ${submittedDate}</p>
+                        </div>
+                        <div class="op-weekly-reminder-actions">
+                            <a href="#application-${escapeHtml(reminder.id)}">Review application</a>
+                            <button type="button" class="op-remind-next-week" data-application-id="${escapeHtml(reminder.id)}">Remind me next week</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        weeklyReminderList?.addEventListener('click', (event) => {
+            const button = (event.target as HTMLElement).closest('.op-remind-next-week') as HTMLButtonElement | null;
+            if (!button) return;
+            const applicationId = button.dataset.applicationId;
+            if (!applicationId || !currentUserId) return;
+            const saved = snoozeApplicationReminder(currentUserId, applicationId);
+            if (!saved) {
+                button.textContent = 'Storage unavailable';
+                button.disabled = true;
+                return;
+            }
+            button.textContent = 'Reminded next week';
+            button.disabled = true;
+            button.closest('.op-weekly-reminder-item')?.classList.add('is-snoozed');
+            window.setTimeout(() => {
+                const item = button.closest('.op-weekly-reminder-item');
+                item?.remove();
+                if (weeklyReminderList && !weeklyReminderList.children.length) {
+                    weeklyReminderPanel?.classList.add('hidden');
+                }
+            }, 500);
+        });
+
+        let currentUserId = '';
 
 
         function hideLoading() {
@@ -506,6 +567,7 @@ import Layout from '../layouts/Layout.astro';
                                 transition
                                 hover:border-blue-400/30
                                 hover:bg-white/[0.06]"
+                                id="application-${escapeHtml(application.id)}"
                                 data-application-id="${escapeHtml(application.id)}"
                             >
 
@@ -1051,6 +1113,8 @@ import Layout from '../layouts/Layout.astro';
                 }
 
 
+                currentUserId = userId;
+                renderWeeklyReminders(applications ?? [], userId);
                 renderApplications(
                     applications ?? []
                 );
