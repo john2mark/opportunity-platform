@@ -1241,10 +1241,8 @@ const countries = [
             if (!opportunityId) return;
 
             const { data: { user } } = await supabase.auth.getUser();
-            if (!user) {
-                window.location.href = '/login';
-                return;
-            }
+            // External opportunity links must remain usable for signed-out visitors.
+            if (!user) return;
 
             const { data: existing, error: lookupError } = await supabase
                 .from('applications')
@@ -1255,7 +1253,6 @@ const countries = [
 
             if (lookupError) {
                 console.error('Could not check application tracker:', lookupError);
-                alert('Oppvia could not update your tracker. Please try again.');
                 return;
             }
 
@@ -1276,26 +1273,13 @@ const countries = [
 
                 if (insertError && insertError.code !== '23505') {
                     console.error('Could not add opportunity to tracker:', insertError);
-                    alert('Oppvia could not add this opportunity to your tracker. Please try again.');
-                    return;
                 }
             }
-            // The original anchor opens the external page in a separate tab.
         };
 
         outboundLinks.forEach((link) => {
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                const anchor = link as HTMLAnchorElement;
-                const destination = anchor.href;
-                const newTab = window.open('about:blank', '_blank');
-                void recordInterestBeforeVisit(link).then(() => {
-                    if (newTab) newTab.location.href = destination;
-                    else window.location.href = destination;
-                }).catch((error) => {
-                    console.error('Unable to prepare opportunity visit:', error);
-                    if (newTab) newTab.close();
-                });
+            link.addEventListener('click', () => {
+                void recordInterestBeforeVisit(link);
             });
         });
 
