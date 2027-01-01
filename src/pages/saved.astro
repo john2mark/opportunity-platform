@@ -4,23 +4,10 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Saved Opportunities — Oppvia">
 
-    <section class="py-12 sm:py-16">
+    <section class="op-saved-page py-12 sm:py-16">
 
         <!-- HEADER -->
         <div class="mb-10">
-
-            <div class="mb-4">
-                <span
-                    class="inline-flex items-center gap-2
-                    px-4 py-2 rounded-full
-                    bg-blue-500/10
-                    border border-blue-400/20
-                    text-blue-200
-                    text-sm font-semibold"
-                >
-                    Your saved opportunities
-                </span>
-            </div>
 
             <h1
                 class="text-4xl sm:text-5xl
@@ -40,12 +27,9 @@ import Layout from '../layouts/Layout.astro';
         <!-- LOADING STATE -->
         <div
             id="saved-loading"
-            class="rounded-3xl
-            border border-white/10
-            bg-white/[0.04]
-            
-            p-10
-            text-center"
+            class="op-saved-panel op-saved-loading p-10 text-center"
+            role="status"
+            aria-live="polite"
         >
 
             <div class="text-4xl mb-4">
@@ -65,18 +49,8 @@ import Layout from '../layouts/Layout.astro';
         <!-- SIGN IN STATE -->
         <div
             id="saved-login"
-            class="hidden
-            rounded-3xl
-            border border-white/10
-            bg-white/[0.04]
-            
-            p-8 sm:p-10
-            text-center"
+            class="op-saved-panel hidden p-8 sm:p-10 text-center"
         >
-
-            <div class="text-5xl mb-5">
-                🔐
-            </div>
 
             <h2
                 class="text-2xl
@@ -109,11 +83,8 @@ import Layout from '../layouts/Layout.astro';
         <!-- ERROR STATE -->
         <div
             id="saved-error"
-            class="hidden
-            rounded-2xl
-            border border-red-400/20
-            bg-red-500/10
-            p-6"
+            class="op-saved-error hidden p-6"
+            role="alert"
         >
 
             <h2
@@ -178,18 +149,8 @@ import Layout from '../layouts/Layout.astro';
             <!-- EMPTY STATE -->
             <div
                 id="saved-empty"
-                class="hidden
-                rounded-3xl
-                border border-white/10
-                bg-white/[0.04]
-                
-                p-8 sm:p-12
-                text-center"
+                    class="op-saved-panel hidden p-8 sm:p-12 text-center"
             >
-
-                <div class="text-5xl mb-5">
-                    ☆
-                </div>
 
                 <h2
                     class="text-2xl
@@ -213,7 +174,7 @@ import Layout from '../layouts/Layout.astro';
                     class="op-btn op-btn-primary"
                     style="text-decoration:none;"
                 >
-                    Explore opportunities →
+                    Explore opportunities
                 </a>
 
             </div>
