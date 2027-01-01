@@ -1662,3 +1662,108 @@ html[data-theme="dark"] .op-return-notice a { color: var(--op-primary-light); }
     .op-notification-link,
     .op-mobile-notification-link { transition: none; }
 }
+
+
+/* Weekly application follow-up reminders */
+.op-weekly-reminders {
+    padding: 22px;
+    border: 1px solid var(--op-border-strong);
+    border-radius: var(--op-radius-lg);
+    background: var(--op-surface);
+    color: var(--op-text);
+}
+.op-weekly-reminders-heading h2 {
+    margin: 0;
+    color: var(--op-text);
+    font-size: 1.2rem;
+    font-weight: 650;
+}
+.op-weekly-reminders-heading p {
+    margin: 7px 0 0;
+    max-width: 68ch;
+    color: var(--op-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+.op-weekly-reminder-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+.op-weekly-reminder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--op-border);
+}
+.op-weekly-reminder-item h3 {
+    margin: 0;
+    color: var(--op-text);
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+.op-weekly-reminder-item p {
+    margin: 4px 0 0;
+    color: var(--op-text-muted);
+    font-size: 0.84rem;
+}
+.op-weekly-reminder-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.op-weekly-reminder-actions a {
+    color: var(--op-primary-dark);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-underline-offset: 3px;
+}
+html[data-theme="dark"] .op-weekly-reminder-actions a {
+    color: var(--op-primary-light);
+}
+.op-weekly-reminder-actions button {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--op-border-strong);
+    border-radius: 9px;
+    background: var(--op-surface-2);
+    color: var(--op-text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.op-weekly-reminder-actions button:hover {
+    border-color: var(--op-primary);
+}
+.op-weekly-reminder-actions button:focus-visible {
+    outline: 2px solid var(--op-primary-light);
+    outline-offset: 3px;
+}
+.op-weekly-reminder-actions button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+.op-weekly-reminder-item.is-snoozed {
+    opacity: 0.65;
+    transition: opacity 180ms ease;
+}
+@media (max-width: 640px) {
+    .op-weekly-reminders { padding: 18px; }
+    .op-weekly-reminder-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .op-weekly-reminder-actions {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .op-weekly-reminder-item.is-snoozed { transition: none; }
+}
