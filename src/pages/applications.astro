@@ -303,6 +303,7 @@ import Layout from '../layouts/Layout.astro';
         const previewReminderShow = document.getElementById('preview-reminder-show') as HTMLButtonElement | null;
         const previewReminderReset = document.getElementById('preview-reminder-reset');
         let previewReminderEnabled = false;
+        let previewReminderForceVisible = false;
         let latestApplications = [];
 
         if (isDeployPreview) previewReminderTools?.classList.remove('hidden');
@@ -319,6 +320,9 @@ import Layout from '../layouts/Layout.astro';
 
         function renderWeeklyReminders(applications, userId) {
             const reminders = getDueApplicationReminders(reminderRecordsWithPreview(applications), userId);
+            if (previewReminderEnabled && previewReminderForceVisible && !reminders.some((reminder) => reminder.id === PREVIEW_REMINDER_ID)) {
+                reminders.push({ id: PREVIEW_REMINDER_ID, title: 'Oppvia preview reminder test', appliedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString() });
+            }
             if (!weeklyReminderPanel || !weeklyReminderList) return;
 
             weeklyReminderPanel.classList.toggle('hidden', reminders.length === 0);
@@ -345,6 +349,7 @@ import Layout from '../layouts/Layout.astro';
             const applicationId = button.dataset.applicationId;
             if (!applicationId || !currentUserId) return;
             const saved = snoozeApplicationReminder(currentUserId, applicationId);
+            if (applicationId === PREVIEW_REMINDER_ID) previewReminderForceVisible = false;
             if (!saved) {
                 button.textContent = 'Storage unavailable';
                 button.disabled = true;
@@ -379,6 +384,7 @@ import Layout from '../layouts/Layout.astro';
                 // The preview reminder can still be displayed when storage is unavailable.
             }
             previewReminderEnabled = true;
+            previewReminderForceVisible = true;
             if (previewReminderShow) previewReminderShow.textContent = 'Hide test reminder';
             renderWeeklyReminders(latestApplications, currentUserId);
         });
