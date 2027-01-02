@@ -569,6 +569,7 @@ import Layout from '../layouts/Layout.astro';
                                 hover:bg-white/[0.06]"
                                 id="application-${escapeHtml(application.id)}"
                                 data-application-id="${escapeHtml(application.id)}"
+                                data-applied-at="${escapeHtml(application.applied_at ?? '')}"
                             >
 
                                 <!-- HEADER -->
@@ -1140,7 +1141,7 @@ import Layout from '../layouts/Layout.astro';
             const { error } = await supabase.from('applications').update({
                 status: 'Applied',
                 applied_at: new Date().toISOString()
-            }).eq('id', id);
+            }).eq('id', id).eq('user_id', currentUserId);
             if (error) {
                 console.error('Unable to confirm application submission:', error);
                 alert('Oppvia could not update this application. Please try again.');
@@ -1159,8 +1160,10 @@ import Layout from '../layouts/Layout.astro';
             const nextStatus = select.value;
             select.disabled = true;
             const update: { status: string; applied_at?: string } = { status: nextStatus };
-            if (nextStatus === 'Applied') update.applied_at = new Date().toISOString();
-            const { error } = await supabase.from('applications').update(update).eq('id', id);
+            if (nextStatus === 'Applied' && !select.closest('.application-card')?.getAttribute('data-applied-at')) {
+                update.applied_at = new Date().toISOString();
+            }
+            const { error } = await supabase.from('applications').update(update).eq('id', id).eq('user_id', currentUserId);
             if (error) {
                 console.error('Unable to update application status:', error);
                 alert('Oppvia could not update this status. Please try again.');
