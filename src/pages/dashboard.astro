@@ -19,10 +19,6 @@ import Layout from '../layouts/Layout.astro';
                 <p class="op-dashboard-muted mb-2" id="welcome-message">Welcome back.</p>
                 <h1 id="dashboard-title" class="text-4xl sm:text-5xl font-semibold tracking-tight">Your opportunity workspace</h1>
                 <p class="op-dashboard-muted mt-4 max-w-2xl">Keep track of the opportunities that interest you and the applications that need your attention.</p>
-                <div id="dashboard-preview-reminder-tools" class="hidden flex flex-wrap gap-2 mt-4" aria-label="Preview reminder test controls">
-                    <button id="dashboard-preview-reminder-show" type="button" class="op-btn op-btn-outline text-sm">Show test reminder</button>
-                    <button id="dashboard-preview-reminder-reset" type="button" class="op-btn op-btn-outline text-sm">Reset test reminder</button>
-                </div>
             </header>
 
             <section id="dashboard-weekly-reminders" class="op-weekly-reminders hidden mb-10" aria-labelledby="dashboard-weekly-reminder-title">
@@ -104,31 +100,8 @@ import Layout from '../layouts/Layout.astro';
 
         const reminderPanel = document.getElementById('dashboard-weekly-reminders');
         const reminderList = document.getElementById('dashboard-weekly-reminder-list');
-        const PREVIEW_REMINDER_ID = 'oppvia-preview-reminder-test';
-        const isDeployPreview = /^deploy-preview-\d+--opportunity-platform\.netlify\.app$/.test(window.location.hostname);
-        const previewReminderTools = document.getElementById('dashboard-preview-reminder-tools');
-        const previewReminderShow = document.getElementById('dashboard-preview-reminder-show') as HTMLButtonElement | null;
-        const previewReminderReset = document.getElementById('dashboard-preview-reminder-reset');
-        let previewReminderEnabled = false;
-        let previewReminderForceVisible = false;
-        let latestApplications: any[] = [];
-
-        if (isDeployPreview) previewReminderTools?.classList.remove('hidden');
-
-        const reminderRecordsWithPreview = (applications: any[]) => previewReminderEnabled
-            ? [...applications, {
-                id: PREVIEW_REMINDER_ID,
-                status: 'Applied',
-                applied_at: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
-                Opportunities: { Title: 'Oppvia preview reminder test' }
-            }]
-            : applications;
-
         const renderWeeklyReminders = (applications: any[], userId: string) => {
-            const reminders = getDueApplicationReminders(reminderRecordsWithPreview(applications), userId);
-            if (previewReminderEnabled && previewReminderForceVisible && !reminders.some((reminder) => reminder.id === PREVIEW_REMINDER_ID)) {
-                reminders.push({ id: PREVIEW_REMINDER_ID, title: 'Oppvia preview reminder test', appliedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString() });
-            }
+            const reminders = getDueApplicationReminders(applications, userId);
             if (!reminderPanel || !reminderList) return;
 
             reminderPanel.classList.toggle('hidden', reminders.length === 0);
@@ -139,7 +112,7 @@ import Layout from '../layouts/Layout.astro';
                         <p>Submitted ${formatDate(reminder.appliedAt)}</p>
                     </div>
                     <div class="op-weekly-reminder-actions">
-                        <a href="${reminder.id === PREVIEW_REMINDER_ID ? '/applications' : `/applications#application-${escapeHtml(reminder.id)}`}">${reminder.id === PREVIEW_REMINDER_ID ? 'View applications' : 'Review application'}</a>
+                        <a href="/applications#application-${escapeHtml(reminder.id)}">Review application</a>
                         <button type="button" class="op-remind-next-week" data-application-id="${escapeHtml(reminder.id)}">Remind me next week</button>
                     </div>
                 </article>
@@ -156,7 +129,6 @@ import Layout from '../layouts/Layout.astro';
                 button.disabled = true;
                 return;
             }
-            if (applicationId === PREVIEW_REMINDER_ID) previewReminderForceVisible = false;
             button.textContent = 'Reminded next week';
             button.disabled = true;
             button.closest('.op-weekly-reminder-item')?.classList.add('is-snoozed');
@@ -253,7 +225,6 @@ import Layout from '../layouts/Layout.astro';
 
             const saved = savedResult.data ?? [];
             const applications = applicationsResult.data ?? [];
-            latestApplications = applications;
             const today = new Date();
             today.setHours(0, 0, 0, 0);
             const deadlines = new Set<string>();
@@ -283,26 +254,6 @@ import Layout from '../layouts/Layout.astro';
             loading?.classList.add('hidden');
             dashboard?.classList.remove('hidden');
         }
-
-        previewReminderShow?.addEventListener('click', () => {
-            if (!isDeployPreview) return;
-            previewReminderEnabled = !previewReminderEnabled;
-            previewReminderShow.textContent = previewReminderEnabled ? 'Hide test reminder' : 'Show test reminder';
-            if (currentUserId) renderWeeklyReminders(latestApplications, currentUserId);
-        });
-
-        previewReminderReset?.addEventListener('click', () => {
-            if (!isDeployPreview || !currentUserId) return;
-            try {
-                localStorage.removeItem(`oppvia:application-reminder:${currentUserId}:${PREVIEW_REMINDER_ID}`);
-            } catch {
-                // The preview reminder can still be displayed when storage is unavailable.
-            }
-            previewReminderEnabled = true;
-            previewReminderForceVisible = true;
-            if (previewReminderShow) previewReminderShow.textContent = 'Hide test reminder';
-            renderWeeklyReminders(latestApplications, currentUserId);
-        });
 
         retryButton?.addEventListener('click', () => void loadDashboard());
 
