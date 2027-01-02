@@ -110,6 +110,7 @@ import Layout from '../layouts/Layout.astro';
         const previewReminderShow = document.getElementById('dashboard-preview-reminder-show') as HTMLButtonElement | null;
         const previewReminderReset = document.getElementById('dashboard-preview-reminder-reset');
         let previewReminderEnabled = false;
+        let previewReminderForceVisible = false;
         let latestApplications: any[] = [];
 
         if (isDeployPreview) previewReminderTools?.classList.remove('hidden');
@@ -125,6 +126,9 @@ import Layout from '../layouts/Layout.astro';
 
         const renderWeeklyReminders = (applications: any[], userId: string) => {
             const reminders = getDueApplicationReminders(reminderRecordsWithPreview(applications), userId);
+            if (previewReminderEnabled && previewReminderForceVisible && !reminders.some((reminder) => reminder.id === PREVIEW_REMINDER_ID)) {
+                reminders.push({ id: PREVIEW_REMINDER_ID, title: 'Oppvia preview reminder test', appliedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString() });
+            }
             if (!reminderPanel || !reminderList) return;
 
             reminderPanel.classList.toggle('hidden', reminders.length === 0);
@@ -152,6 +156,7 @@ import Layout from '../layouts/Layout.astro';
                 button.disabled = true;
                 return;
             }
+            if (applicationId === PREVIEW_REMINDER_ID) previewReminderForceVisible = false;
             button.textContent = 'Reminded next week';
             button.disabled = true;
             button.closest('.op-weekly-reminder-item')?.classList.add('is-snoozed');
@@ -294,6 +299,7 @@ import Layout from '../layouts/Layout.astro';
                 // The preview reminder can still be displayed when storage is unavailable.
             }
             previewReminderEnabled = true;
+            previewReminderForceVisible = true;
             if (previewReminderShow) previewReminderShow.textContent = 'Hide test reminder';
             renderWeeklyReminders(latestApplications, currentUserId);
         });
